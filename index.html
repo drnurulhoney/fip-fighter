@@ -63,6 +63,16 @@ header .btn{min-height:44px;padding:8px 20px;font-size:16px}
 .care{background:var(--g);color:#fff}
 .care :focus-visible{outline-color:var(--y)}
 
+.bars{display:grid;gap:18px;margin-top:22px}
+.bars div{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.bars b{font-size:22px;line-height:1.1}
+.bars i{grid-column:1/-1;height:16px;border-radius:8px;background:linear-gradient(var(--g),var(--g)) no-repeat 0/var(--v) 100% #e4ddd2}
+.note{font-size:15px;margin-top:16px}
+.tests{margin:18px 0 0;padding-left:20px}
+.tests li{padding:4px 0}
+.stat{margin-top:22px;padding-top:18px;border-top:2px solid var(--y)}
+.stat b{display:block;font-size:44px;line-height:1;font-weight:800}
+
 .buy{background:var(--y)}
 .buy .split{align-items:start}
 .item{padding:20px 0;border-top:2px solid var(--ink)}
@@ -112,7 +122,7 @@ footer p{margin-top:10px;max-width:60ch}
 <body>
 <header><div class="in">
  <a class="logo" href="#atas">FIP Fighter</a>
- <nav aria-label="Menu utama"><a href="#tanda">Tanda FIP</a><a href="#rawatan">Rawatan</a><a href="#soalan">Soalan lazim</a></nav>
+ <nav aria-label="Menu utama"><a href="#tanda">Tanda FIP</a><a href="#diagnosis">Diagnosis</a><a href="#rawatan">Rawatan</a><a href="#soalan">Soalan lazim</a></nav>
  <a class="btn" href="#ubat">Tempah ubat</a>
 </div></header>
 
@@ -138,20 +148,45 @@ footer p{margin-top:10px;max-width:60ch}
   <h2>Apa itu FIP?</h2>
   <p>Feline Infectious Peritonitis (FIP) berpunca daripada koronavirus kucing. Kebanyakan kucing yang dijangkiti virus ini tidak sakit teruk. Pada sebahagian kecil, virus bermutasi di dalam badan dan mencetuskan keradangan serius.</p>
   <p>FIP paling kerap dilihat pada kucing berumur 6 bulan hingga 2 tahun. Tanpa rawatan, penyakit ini hampir selalu membawa maut.</p>
-  <p>Setakat yang diketahui, koronavirus kucing tidak berjangkit kepada manusia.</p>
+  <p>Risiko lebih tinggi pada kucing muda, rumah dengan banyak kucing, tempat sesak, bekas pasir kotor dan stres. Setakat yang diketahui, virus ini tidak berjangkit kepada manusia.</p>
+  <p class="stat"><b>37 daripada 44</b>kucing sihat di dua cattery Malaysia membawa koronavirus kucing (84%). Membawa virus tidak bermakna kucing itu menghidap FIP.</p>
  </div>
 </div></section>
 
 <section class="band" id="tanda" style="background:var(--soft)"><div class="in">
  <h2>Tanda yang perlu anda perhatikan</h2>
- <p class="lead">Tanda awal selalunya umum: demam berpanjangan, kurang selera makan, susut berat dan lesu. Kemudian FIP boleh muncul dalam satu atau beberapa bentuk.</p>
+ <p class="lead">Tanda awal selalunya umum: demam berpanjangan, kurang selera makan, susut berat dan lesu. Gusi atau kulit boleh jadi kuning, dan anak kucing mungkin lambat membesar. Seekor kucing boleh mengalami lebih daripada satu bentuk.</p>
  <div class="forms">
   <div><h3>Basah</h3><p>Perut membuncit atau susah bernafas akibat cecair di perut atau dada.</p></div>
-  <div><h3>Kering</h3><p>Tiada cecair yang jelas. Kucing makin kurus dan organ dalaman boleh terjejas.</p></div>
+  <div><h3>Kering</h3><p>Tiada cecair yang jelas. Kucing makin kurus, organ dalaman terjejas, atau muntah dan cirit-birit.</p></div>
   <div><h3>Mata</h3><p>Warna iris berubah, mata keruh atau radang di dalam mata.</p></div>
   <div><h3>Saraf</h3><p>Jalan terhuyung-hayang, sawan atau perubahan tingkah laku.</p></div>
  </div>
  <p class="urgent"><strong>Susah bernafas, sawan atau langsung tidak mahu makan?</strong> Terus ke klinik veterinar sekarang. Jangan tunggu penghantaran ubat.</p>
+</div></section>
+
+<section class="band" id="diagnosis"><div class="in split" style="align-items:start">
+ <div>
+  <h2>Tiada satu ujian darah yang cukup untuk sahkan FIP</h2>
+  <p>Doktor veterinar menggabungkan beberapa bukti, kerana jantung lemah, limfoma, toksoplasmosis dan jangkitan bakteria boleh kelihatan seperti FIP.</p>
+  <ul class="tests">
+   <li><strong>Pemeriksaan:</strong> demam, berat, mata, saraf dan warna gusi.</li>
+   <li><strong>Imbasan:</strong> X-ray atau ultrabunyi untuk mencari cecair.</li>
+   <li><strong>Darah:</strong> anemia, globulin tinggi, nisbah A:G rendah dan SAA tinggi.</li>
+   <li><strong>Cecair perut atau dada:</strong> warna, protein, sel dan PCR.</li>
+   <li><strong>Tisu:</strong> ujian yang paling hampir kepada pengesahan muktamad.</li>
+  </ul>
+ </div>
+ <div>
+  <h3>Kes FIP yang berjaya dikesan oleh PCR, mengikut sampel</h3>
+  <div class="bars">
+   <div><span>Cecair perut atau dada</span><b>88.9%</b><i style="--v:88.9%"></i></div>
+   <div><span>Sel darah putih (PBMC)</span><b>28.6%</b><i style="--v:28.6%"></i></div>
+   <div><span>Serum darah</span><b>15.4%</b><i style="--v:15.4%"></i></div>
+  </div>
+  <p class="note">Kajian 92 kucing, <a href="https://doi.org/10.1177/1098612X15625354">Doenges et al. 2017</a>.</p>
+  <p style="margin-top:14px"><strong>PCR darah negatif tidak menolak FIP.</strong> PCR positif sahaja juga tidak mencukupi, kerana ramai kucing sihat membawa virus ini.</p>
+ </div>
 </div></section>
 
 <section class="band care" id="rawatan"><div class="in">
@@ -159,12 +194,12 @@ footer p{margin-top:10px;max-width:60ch}
  <p class="lead">Dos dikira mengikut berat dan bentuk FIP, jadi doktor veterinar perlu menetapkan serta menyelaraskannya.</p>
  <ol>
   <li><h3>Diagnosis</h3><p>Pemeriksaan, ujian darah, imbasan dan ujian cecair jika ada.</p></li>
-  <li><h3>Hari 2–5</h3><p>Demam, selera makan dan tenaga biasanya bertambah baik.</p></li>
-  <li><h3>Minggu 2</h3><p>Pemeriksaan semula. Cecair biasanya sudah hilang.</p></li>
+  <li><h3>48 jam pertama</h3><p>Semak demam, selera makan dan tenaga. Kebanyakan kucing pulih ketara dalam 2–5 hari.</p></li>
+  <li><h3>Minggu 2</h3><p>Semak berat, cecair dan ujian darah. Cecair biasanya sudah hilang.</p></li>
   <li><h3>Minggu 6–12</h3><p>Ujian darah menentukan bila ubat boleh dihentikan.</p></li>
-  <li><h3>Selepas tamat</h3><p>Pantau rapi pada bulan pertama, waktu FIP paling mungkin berulang.</p></li>
+  <li><h3>Selepas tamat</h3><p>Pemeriksaan pada 2 minggu, 1 bulan dan 3 bulan. FIP paling mungkin berulang dalam bulan pertama.</p></li>
  </ol>
- <p class="lead" style="margin-top:36px"><strong>Timbang kucing setiap minggu.</strong> Dos yang tidak dinaikkan apabila anak kucing membesar ialah antara punca biasa rawatan gagal.</p>
+ <p class="lead" style="margin-top:36px"><strong>Timbang kucing setiap minggu.</strong> Dos yang tidak dinaikkan apabila anak kucing membesar ialah antara punca biasa rawatan gagal. Jika berat turun kerana cecair hilang, dos tidak patut dikurangkan.</p>
 </div></section>
 
 <section class="band buy" id="ubat"><div class="in split">
@@ -216,7 +251,9 @@ footer p{margin-top:10px;max-width:60ch}
  <div>
   <h2>Penjagaan di rumah membantu kucing pulih</h2>
   <p>Beri ubat pada waktu yang sama setiap hari, semasa perut kosong atau dengan snek kecil. Tunggu sekurang-kurangnya 30 minit sebelum makanan penuh.</p>
-  <p>Catat berat, selera makan dan kadar pernafasan. Kurangkan stres dengan tempat rehat yang tenang serta bekas pasir yang bersih.</p>
+  <p><strong>Makanan:</strong> beri makanan lengkap yang disukai, sedikit tetapi kerap. Jangan paksa makan. Hubungi vet awal jika selera tidak pulih, kerana kucing yang tidak makan berisiko mendapat masalah hati.</p>
+  <p><strong>Stres:</strong> kekalkan rutin, sediakan tempat sembunyi dan asingkan bekas makanan, air dan pasir.</p>
+  <p><strong>Kebersihan:</strong> buang najis dan cuci dahulu, kemudian guna disinfektan seperti peluntur cair. Bilas dan keringkan sebelum kucing masuk semula.</p>
   <p>Jangan henti atau ubah dos sendiri walaupun kucing nampak sihat.</p>
  </div>
  <img src="pemilik.jpg" alt="Pemilik memegang muka kucing oren dengan lembut" loading="lazy">
@@ -231,12 +268,23 @@ footer p{margin-top:10px;max-width:60ch}
   <details><summary>Bagaimana jika FIP berulang?</summary><p>Kurang daripada 10% kucing mengalaminya, biasanya dalam bulan pertama selepas rawatan tamat. Hubungi doktor veterinar segera kerana rawatan boleh dimulakan semula dengan dos yang disemak.</p></details>
  </div>
 </div></section>
+
+<section class="band faq"><div class="in">
+ <h2>Mitos semasa rawatan</h2>
+ <div>
+  <details open><summary>"Mesti tunggu 3 bulan untuk vaksin atau pemandulan"</summary><p>Tiada bukti untuk tempoh wajib 3 bulan. Panduan FelineVMA mencadangkan kira-kira sebulan selepas rawatan tamat, jika kucing pulih dengan baik. Pantau selera, tenaga dan suhu selepas prosedur.</p></details>
+  <details><summary>"Semua ubat kutu titis tidak selamat"</summary><p>Tidak semua. Sesetengah produk isoxazoline boleh mencetuskan tanda saraf, jadi pilih bersama vet, terutama jika kucing ada FIP saraf atau pernah sawan.</p></details>
+  <details><summary>"Steroid tidak boleh langsung"</summary><p>Steroid tidak digunakan secara rutin untuk FIP. Vet mungkin memberikannya untuk sebab tertentu, seperti radang mata, saraf yang teruk atau anemia imun.</p></details>
+  <details><summary>"Antibiotik fluorokuinolon mesti dielak"</summary><p>Tiada bukti ia mengganggu GS-441524. Ia perlu digunakan dengan berhati-hati pada kucing yang ada tanda saraf.</p></details>
+  <details><summary>"Lysine dan penggalak imun membantu merawat FIP"</summary><p>Lysine tiada manfaat terbukti untuk virus herpes kucing dan tidak disyorkan secara rutin. Bukti untuk penggalak imun masih tidak mencukupi. Kedua-duanya bukan pengganti antivirus.</p></details>
+ </div>
+</div></section>
 </main>
 
 <footer class="band"><div class="in">
  <div><span class="logo">FIP Fighter</span>
   <p>Maklumat di sini untuk pendidikan sahaja dan tidak menggantikan pemeriksaan, diagnosis atau preskripsi doktor veterinar.</p></div>
- <div><p>Sumber: <a href="https://catvets.com/wp-content/uploads/2025/09/FelineVMA_FIP_Guide_2025.pdf">FelineVMA FIP Guide 2025</a>, <a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-infectious-peritonitis">Cornell Feline Health Center</a>, <a href="https://www.msdvetmanual.com/en-au/cat-owners/disorders-affecting-multiple-body-systems-of-cats/feline-infectious-peritonitis-fip">MSD Veterinary Manual</a>.</p>
+ <div><p>Sumber: <a href="https://catvets.com/wp-content/uploads/2025/09/FelineVMA_FIP_Guide_2025.pdf">FelineVMA FIP Guide 2025</a>, <a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-infectious-peritonitis">Cornell Feline Health Center</a>, <a href="https://www.msdvetmanual.com/en-au/cat-owners/disorders-affecting-multiple-body-systems-of-cats/feline-infectious-peritonitis-fip">MSD Veterinary Manual</a>, <a href="https://doi.org/10.1016/j.jfms.2009.08.005">Sharif et al. 2009</a>, <a href="https://doi.org/10.1177/1098612X15625354">Doenges et al. 2017</a>, <a href="https://doi.org/10.3390/v18040452">garis panduan ABCD 2026</a>.</p>
   <p>Foto dari Unsplash: <a href="https://unsplash.com/photos/a-cat-sitting-on-top-of-a-table-with-a-yellow-background-rE3Zk4pWY20">kucing Bengal</a>, <a href="https://unsplash.com/photos/a-white-cat-being-examined-by-a-vet-BATIVPqWwqw">pemeriksaan veterinar</a>, <a href="https://unsplash.com/photos/person-holding-orange-tabby-cat-00MAHmixauc">kucing oren</a>.</p></div>
 </div></footer>
 
