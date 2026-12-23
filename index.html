@@ -55,11 +55,11 @@ header .btn{min-height:44px;padding:8px 20px;font-size:16px}
 .forms p{margin-top:8px}
 .urgent{margin-top:36px;padding:18px 22px;border-radius:14px;background:var(--ink);color:#fff}
 
-ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px}
-ol li{padding:0 18px 0 0}
-ol li::before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--y);margin-bottom:14px}
-ol li{position:relative}
-ol li:not(:last-child)::after{content:"";position:absolute;top:8px;left:26px;right:6px;height:2px;background:#ffffff59}
+.care ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px}
+.care ol li{padding:0 18px 0 0}
+.care ol li::before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--y);margin-bottom:14px}
+.care ol li{position:relative}
+.care ol li:not(:last-child)::after{content:"";position:absolute;top:8px;left:26px;right:6px;height:2px;background:#ffffff59}
 .care{background:var(--g);color:#fff}
 .care :focus-visible{outline-color:var(--y)}
 
@@ -75,6 +75,14 @@ input,select{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid #8b
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .check{display:flex;gap:12px;align-items:flex-start;font-weight:400}
 .check input{width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--g)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:500;padding:0;margin-bottom:6px}
+.pay{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border:1.5px solid #8b7a6b;border-radius:10px;cursor:pointer;line-height:1.25}
+.pay:has(:checked){border-color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g);background:#eaf4f0}
+.pay input{width:20px;min-height:20px;height:20px;margin:0;flex:none;accent-color:var(--g)}
+.pay svg{width:28px;height:28px;flex:none;margin-left:auto}
+.how{list-style:decimal;display:block;margin:12px 0 0;padding-left:22px}
+.how li{padding:3px 0}
 #hasil{white-space:pre-wrap;background:var(--soft);padding:16px;border-radius:10px;overflow-wrap:anywhere}
 #status{font-weight:500}
 [hidden]{display:none!important}
@@ -91,11 +99,12 @@ footer .logo{color:var(--y)}
 footer p{margin-top:10px;max-width:60ch}
 
 @media(max-width:900px){.forms{grid-template-columns:1fr 1fr}nav{display:none}
- ol{grid-template-columns:1fr;gap:26px}ol li{padding-left:42px}ol li::before{position:absolute;left:5px;top:4px}
- ol li:not(:last-child)::after{left:13px;right:auto;top:32px;bottom:-22px;width:2px;height:auto}}
+ .care ol{grid-template-columns:1fr;gap:26px}.care ol li{padding-left:42px}.care ol li::before{position:absolute;left:5px;top:4px}
+ .care ol li:not(:last-child)::after{left:13px;right:auto;top:32px;bottom:-22px;width:2px;height:auto}}
 @media(max-width:640px){.hero .in,.split,.faq .in,footer .in{grid-template-columns:1fr}
  .hero .t{padding:32px 0 0}.hero img{height:380px;object-position:50% 20%}.hero .more{margin-left:16px}
  .facts dl{grid-template-columns:1fr;gap:18px}}
+@media(max-width:1000px){.pays{grid-template-columns:1fr}}
 @media(max-width:420px){.forms{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -167,6 +176,14 @@ footer p{margin-top:10px;max-width:60ch}
    <div class="item"><h3>Cecair oral</h3><p>Mudah disukat, termasuk untuk anak kucing yang beratnya kerap berubah.</p><b>Harga ikut pelan rawatan</b></div>
   </div>
   <p style="margin-top:20px">Ubat dibekalkan untuk kucing yang telah diperiksa doktor veterinar. Sediakan preskripsi atau pelan dos semasa membuat tempahan.</p>
+  <h3 style="margin-top:28px">Cara bayar</h3>
+  <ol class="how">
+   <li>Hantar tempahan melalui WhatsApp.</li>
+   <li>Kami semak preskripsi dan sahkan jumlah harga.</li>
+   <li>Kami hantar butiran akaun bank atau kod QR.</li>
+   <li>Buat bayaran, kemudian hantar resit.</li>
+  </ol>
+  <p style="margin-top:14px"><strong>Elak penipuan:</strong> bayar hanya kepada butiran yang dihantar dari +60 18-397 3146.</p>
  </div>
  <form id="borang">
   <h3>Minta sebut harga</h3>
@@ -177,6 +194,13 @@ footer p{margin-top:10px;max-width:60ch}
   </div>
   <label for="bentuk">Bentuk FIP<select id="bentuk"><option>Belum pasti</option><option>Basah</option><option>Kering</option><option>Mata</option><option>Saraf</option></select></label>
   <label for="klinik">Klinik veterinar<input id="klinik" required maxlength="120"></label>
+  <fieldset>
+   <legend>Cara bayaran</legend>
+   <div class="two pays">
+    <label class="pay" for="bank"><input type="radio" name="bayar" id="bank" value="Pindahan bank online" checked>Pindahan bank online<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5zM5.5 10v7M10 10v7M14 10v7M18.5 10v7M3 20h18"/></svg></label>
+    <label class="pay" for="qr"><input type="radio" name="bayar" id="qr" value="QR">Imbas QR<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M18 18h2v2h-2zM14 20h2"/></svg></label>
+   </div>
+  </fieldset>
   <label class="check" for="sah"><input id="sah" type="checkbox" required><span>Kucing saya telah diperiksa doktor veterinar dan saya ada preskripsi atau pelan dos.</span></label>
   <button class="btn" id="hantar">Sediakan mesej tempahan</button>
   <div id="siap" hidden>
@@ -227,6 +251,7 @@ Nama: ${$('nama').value.trim()}
 Berat kucing: ${$('berat').value} kg
 Bentuk FIP: ${$('bentuk').value}
 Jenis ubat: ${$('produk').value}
+Cara bayaran: ${document.querySelector('[name=bayar]:checked').value}
 Klinik veterinar: ${$('klinik').value.trim()}
 Preskripsi/pelan dos: Ada`;
   $('hasil').textContent = m;
