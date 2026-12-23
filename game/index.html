@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Doctor Oyen</title>
-<meta name="claude:search" content="A side-scrolling platform game set around a cat clinic. The player runs and jumps as an orange cat doctor, stomps fleas and viruses, collects fish, treats sick cats and reaches the clinic door over three levels. Illustrated cartoon look, with keyboard and touch controls. Also: platformer, jump and run, cat vet game.">
+<meta name="claude:search" content="A side-scrolling platform game about feline infectious peritonitis (FIP). The player is an orange cat doctor who stomps coronaviruses, meets cats with different FIP signs, collects facts on signs, diagnosis and treatment, and answers one quiz question per level. Illustrated cartoon look, with keyboard and touch controls. Also: educational platformer, cat vet game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap">
 <style>
@@ -26,8 +26,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #btns{display:flex;flex-wrap:wrap;gap:10px}
 #btns button{background:var(--deep);color:#fff}
 #btns button:first-child{background:var(--or);color:#2b1300;flex:1 0 100%;min-height:54px;font-size:19px}
+#btns.quiz button,#btns.quiz button:first-child{flex:1 0 100%;min-height:50px;padding:10px 16px;font-size:16px;line-height:1.25;text-align:left;background:var(--deep);color:#fff}
+#card p{white-space:pre-line}
+#fact{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--pale);color:var(--ink);border-radius:14px;padding:10px 16px;font-size:15px;line-height:1.35;pointer-events:none}
+#fact b{display:block;font:400 18px/1.2 'Lilita One',system-ui,sans-serif}
+#fact:empty{display:none}
 .title #over{background:none;justify-content:flex-start;padding-left:max(16px,5vw)}
-.title #card{margin:auto 0}
+.title #card{margin:auto 0;width:min(420px,46vw)}
 #pad{display:none;justify-content:space-between;padding:12px 16px max(12px,env(safe-area-inset-bottom))}
 #pad div{display:flex;gap:12px}
 #pad button{width:76px;height:68px;border-radius:20px;background:#13686f;color:#fff;touch-action:none;display:grid;place-items:center}
@@ -37,11 +42,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #pad svg{width:30px;fill:currentColor}
 .touch #pad{display:flex}
 @media(pointer:coarse){#pad{display:flex}}
-@media(max-width:620px){.title #over{align-items:flex-start;padding:12px}.title #card{margin:0 auto;padding:18px}header b{display:none}}
+@media(max-width:620px){.title #over{align-items:flex-start;padding:12px}.title #card{margin:0 auto;padding:18px;width:100%}header b{display:none}}
 </style></head><body class="title">
 <header><b>Doctor Oyen</b><div id="hud" aria-label="Game status"></div>
 <button id="mute" aria-pressed="false">Sound: on</button><button id="pause">Pause</button></header>
 <main><canvas id="c" role="img" aria-label="Platform game: Doctor Oyen runs to the cat clinic"></canvas>
+<div id="fact" role="status"></div>
 <div id="over"><div id="card"><h1 id="h"></h1><p id="p"></p><div id="btns"></div></div></div></main>
 <div id="pad"><div><button id="left" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></button><button id="right" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></button></div><button id="jump">Jump</button></div>
 <script>
@@ -49,23 +55,27 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),T=32,ROWS=12,WH=T*ROWS;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// gaps [x,lebar] · boxes [x,tinggi] · blocks [x,baris,corak: # bata, ? ikan, V vaksin] · fish [x,baris,bilangan] · foes [x,jenis,baris] · cats [x,baris]
+// gaps [x,lebar] · boxes [x,tinggi] · blocks [x,baris,corak: # bata, ? ikan, V antivirus] · fish [x,baris,bilangan] · foes [x,jenis,baris] · cats [x,baris]
 const LEVELS=[
-{name:'Flea Park',w:104,mid:54,sky:['#4fc3e8','#d8f5ee'],far:'#8fd6cf',near:'#3fae84',top:'#6ccb4f',soil:'#a5673f',soil2:'#8a5232',orb:'#fff3b0',
+{name:'Spot the signs',w:104,mid:54,sky:['#4fc3e8','#d8f5ee'],far:'#8fd6cf',near:'#3fae84',top:'#6ccb4f',soil:'#a5673f',soil2:'#8a5232',orb:'#fff3b0',
  gaps:[[22,2],[45,3],[70,2]],boxes:[[13,1],[30,2],[57,2],[82,1]],
  blocks:[[8,6,'?'],[17,6,'#V#'],[25,7,'###'],[35,6,'?#?'],[39,4,'###'],[49,7,'###'],[63,6,'#?#'],[74,7,'###'],[78,4,'###'],[88,6,'?V?']],
  fish:[[9,9,3],[22,7,2],[25,6,3],[45,6,3],[63,5,3],[70,7,2],[84,9,4]],
- foes:[[20,'k'],[28,'k'],[37,'k'],[52,'k'],[66,'v',8],[77,'k'],[90,'k']],cats:[[40,3],[50,6],[79,3]]},
-{name:'Sunset Rooftops',w:122,mid:62,sky:['#e4574c','#ffd08a'],far:'#c9525a',near:'#7e3350',top:'#f0a04b',soil:'#7a3b46',soil2:'#642e3b',orb:'#fff0c2',
+ foes:[[20,'k'],[28,'k'],[37,'k'],[52,'k'],[66,'v',8],[77,'k'],[90,'k']],cats:[[40,3,'wet','Wet FIP','Fluid builds up. Look for a swollen belly or trouble breathing.'],[50,6,'dry','Dry FIP','No obvious fluid. The cat keeps losing weight and energy.'],[79,3,'eye','Eye FIP','The iris changes colour or the eye looks cloudy.'],[89,5,'neuro','Neurological FIP','Wobbly walking, seizures or a change in behaviour.']],
+ quiz:['A cat has a swollen belly and is struggling to breathe. What should you do?',['Wait and see for a week','Go to a vet now','Order medicine online first'],1,'Trouble breathing is an emergency. Go to a vet straight away.']},
+{name:'Find the diagnosis',w:122,mid:62,sky:['#e4574c','#ffd08a'],far:'#c9525a',near:'#7e3350',top:'#f0a04b',soil:'#7a3b46',soil2:'#642e3b',orb:'#fff0c2',
  gaps:[[18,3],[33,7],[55,3],[72,7],[94,3]],boxes:[[12,2],[27,1],[48,2],[86,2],[104,1]],
  blocks:[[7,6,'?#?'],[22,6,'#V#'],[26,4,'###'],[35,8,'###'],[43,6,'?'],[51,7,'###'],[65,6,'#?#'],[69,4,'###'],[74,8,'###'],[82,6,'?V'],[89,7,'###'],[99,6,'???'],[109,6,'#?#'],[113,4,'##']],
  fish:[[14,9,3],[18,6,3],[35,6,3],[55,6,3],[74,6,3],[94,6,3],[106,9,3]],
- foes:[[16,'k'],[25,'k'],[31,'v',7],[45,'k'],[53,'k'],[64,'k'],[68,'v',7],[84,'k'],[91,'v',8],[101,'k'],[108,'k']],cats:[[27,3],[70,3],[113,3]]},
-{name:'Virus Night',w:138,mid:70,sky:['#06303f','#1e7b85'],far:'#17606d',near:'#0d4553',top:'#7fd8c4',soil:'#2f6f78',soil2:'#255b64',orb:'#f4fbe8',
+ foes:[[16,'k'],[25,'k'],[31,'v',7],[45,'k'],[53,'k'],[64,'k'],[68,'v',7],[84,'k'],[91,'v',8],[101,'k'],[108,'k']],cats:[[27,3,'wet','Fluid test','If there is fluid, testing it tells the vet more than a blood test.'],[70,3,'dry','Blood test','An A:G ratio below 0.4 supports FIP. Above 0.8 makes FIP very unlikely.'],[113,3,'eye','Antibody test','It only shows contact with a cat coronavirus. It cannot confirm FIP.']],
+ quiz:['Which single blood test can confirm FIP on its own?',['Antibody test','A:G ratio','None of them'],2,'No single blood test is enough. The vet puts signs, scans, fluid and blood results together.']},
+{name:'Follow the treatment',w:138,mid:70,sky:['#06303f','#1e7b85'],far:'#17606d',near:'#0d4553',top:'#7fd8c4',soil:'#2f6f78',soil2:'#255b64',orb:'#f4fbe8',
  gaps:[[15,3],[28,7],[46,3],[60,8],[84,3],[96,11],[120,3]],boxes:[[11,2],[23,1],[41,2],[54,1],[78,2],[112,2]],
  blocks:[[6,6,'?'],[19,6,'?V?'],[30,8,'###'],[37,6,'#?#'],[41,4,'##'],[50,6,'##'],[62,8,'####'],[72,6,'#V#'],[76,4,'###'],[88,7,'###'],[92,4,'##'],[98,8,'##'],[103,8,'##'],[115,6,'?V'],[125,6,'?#?']],
  fish:[[15,6,3],[30,6,3],[46,6,3],[62,6,4],[84,6,3],[98,6,2],[103,6,2],[120,6,3]],
- foes:[[13,'k'],[20,'v',8],[26,'k'],[36,'k'],[44,'v',7],[52,'k'],[58,'v',8],[74,'k'],[76,'k'],[81,'v',7],[90,'k'],[94,'v',8],[109,'k'],[117,'k'],[124,'v',8],[128,'k']],cats:[[41,3],[92,3],[126,5]]}];
+ foes:[[13,'k'],[20,'v',8],[26,'k'],[36,'k'],[44,'v',7],[52,'k'],[58,'v',8],[74,'k'],[76,'k'],[81,'v',7],[90,'k'],[94,'v',8],[109,'k'],[117,'k'],[124,'v',8],[128,'k']],cats:[[41,3,'wet','First 48 hours','Watch fever, appetite and energy. Most cats clearly improve within 2 to 5 days.'],[92,3,'dry','Weekly weigh-in','Weigh the cat every week. The dose depends on body weight.'],[126,5,'neuro','Blood checks','Blood tests help the vet decide when it is safe to stop the medicine.']],
+ signs:[[5,'First 48 hours'],[37,'Week 2'],[74,'Weeks 6 to 12'],[124,'After treatment']],
+ quiz:['A kitten gains weight during treatment. What about the dose?',['Ask the vet to adjust it','Keep the same dose','Stop, the kitten is better'],0,'A dose that is not raised as a kitten grows is a common reason treatment fails.']}];
 
 let store={open:1,best:0};try{store={...store,...JSON.parse(localStorage.oyen||'{}')}}catch{}
 const save=()=>{try{localStorage.oyen=JSON.stringify(store)}catch{}};
@@ -79,7 +89,7 @@ function load(i){
   for(const[x,y,s]of L.blocks)[...s].forEach((c,k)=>map[y][x+k]=c);
   fish=L.fish.flatMap(([x,y,n])=>Array.from({length:n},(_,k)=>({x:(x+k)*T+16,y:y*T+16})));
   foes=L.foes.map(([x,k,r=9])=>({k,x:x*T+16,y:(r+1)*T,by:(r+1)*T,d:-1,dead:0}));
-  cats=L.cats.map(([x,y],n)=>({x:x*T+16,y:(y+1)*T,ok:false,n}));
+  cats=L.cats.map(([x,y,form,name,fact],n)=>({x:x*T+16,y:(y+1)*T,ok:false,n,form,name,fact}));tell();
   bits=[];spawn=2*T;born();cam=0;
 }
 const born=()=>{h={x:spawn,y:10*T,vx:0,vy:0,d:1,ground:true,coy:0,buf:0,inv:1.2,shield:false,dead:0,run:0}};
@@ -93,6 +103,8 @@ function beep(notes,type='square'){
   if(mute)return;
   try{ac??=new AudioContext();ac.resume();notes.forEach((f,i)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+i*.075;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(.05,t);v.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.14)})}catch{}
 }
+let factT=0;
+function tell(b,t){const f=$('fact');f.replaceChildren();factT=0;if(b){const e=document.createElement('b');e.textContent=b;f.append(e,t);factT=7}}
 const pop=(x,y,t,c='#fff')=>bits.push({x,y,t,c,l:1});
 
 function hurt(){
@@ -105,12 +117,13 @@ function bump(x,y){
   const c=map[y]?.[x];
   if(c==='?'||c==='V'){
     map[y][x]='u';const px=x*T+16,py=y*T-6;
-    if(c==='V'){h.shield=true;pop(px,py,'Vaccine! Shield on','#d6ffe9');beep([440,554,659,880])}
+    if(c==='V'){h.shield=true;pop(px,py,'Antiviral! Shield on','#d6ffe9');beep([440,554,659,880])}
     else{score+=10;pop(px,py,'Fish +10','#ffe27a');beep([880,1175])}
   }else beep([140]);
 }
 function step(dt){
   time+=dt;
+  if(factT>0&&(factT-=dt)<=0)tell();
   bits=bits.filter(b=>(b.l-=dt)>0);
   if(h.dead){h.dead+=dt;h.vy+=1800*dt;h.y+=h.vy*dt;if(h.dead>1.3){if(lives>0)born();else over()}return}
   h.inv-=dt;h.coy-=dt;h.buf-=dt;
@@ -132,7 +145,7 @@ function step(dt){
   if(h.y>WH+70)return die();
   if(h.x>L.mid*T&&spawn<L.mid*T){spawn=L.mid*T;pop(h.x,h.y-56,'Checkpoint!');beep([660,880])}
   fish=fish.filter(f=>{if(Math.abs(f.x-h.x)<24&&Math.abs(f.y-h.y+21)<34){score+=10;beep([988,1319]);return false}return true});
-  for(const c of cats)if(!c.ok&&Math.abs(c.x-h.x)<26&&Math.abs(c.y-h.y)<34){c.ok=true;score+=200;pop(c.x,c.y-44,'Treated! +200','#ffd3de');beep([523,659,784,1047])}
+  for(const c of cats)if(!c.ok&&Math.abs(c.x-h.x)<26&&Math.abs(c.y-h.y)<34){c.ok=true;score+=200;pop(c.x,c.y-44,'Helped! +200','#ffd3de');tell(c.name,c.fact);beep([523,659,784,1047])}
   for(const f of foes){
     if(f.dead){f.dead+=dt;continue}
     if(Math.abs(f.x-h.x)>640)continue;
@@ -155,8 +168,8 @@ const po=(c,...p)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<p.length;i+=2)g.li
 const ln=(c,w,...p)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=4)g.quadraticCurveTo(p[i],p[i+1],p[i+2],p[i+3]);g.stroke()};
 const text=(s,x,y,z,c,o)=>{g.font=`${z}px "Lilita One",system-ui,sans-serif`;g.textAlign='center';if(o){g.strokeStyle=o;g.lineWidth=4;g.lineJoin='round';g.strokeText(s,x,y)}g.fillStyle=c;g.fillText(s,x,y)};
 
-function cat(x,y,{s=1,d=1,fur='#ff8f26',dark='#d9640c',doc=false,run=0,air=false,sick=false,dead=false}={}){
-  g.save();g.translate(x,y);g.scale(s*d,s);if(dead)g.rotate(-.5);
+function cat(x,y,{s=1,d=1,fur='#ff8f26',dark='#d9640c',doc=false,run=0,air=false,sick=false,dead=false,form=''}={}){
+  g.save();g.translate(x,y);g.scale(s*d,s);if(dead)g.rotate(-.5);if(form==='neuro')g.rotate(calm?.18:Math.sin(time*5)*.18);
   const w=Math.sin(run/9)*(air?0:6),sway=calm?0:Math.sin(time*4)*3;
   ln(fur,6,-9,-10,-24,-8,-21,-26+sway);ln(dark,6,-21.4,-22+sway,-21,-24+sway,-21,-26+sway);
   if(air){rr(-10,-9,8,8,4,dark);rr(4,-12,9,8,4,fur)}else{rr(-9-w,-9,8,9,4,dark);rr(1+w,-9,8,9,4,fur)}
@@ -164,11 +177,14 @@ function cat(x,y,{s=1,d=1,fur='#ff8f26',dark='#d9640c',doc=false,run=0,air=false
     rr(-12,-25,24,20,7,'#fff');po('#d5e6e8',-12,-20,-6,-24,-6,-5,-12,-7);ln('#b9d2d5',1.2,3,-22,3,-14,3,-6);
     ln('#0f8f96',2,-5,-24,-2,-12,5,-15);el(5.5,-14.5,2.6,2.6,'#0f8f96');
     ln('#fff',6,7,-20,13,-17+(air?-6:0),14,-13+(air?-9:0));el(14.5,-12+(air?-9:0),3.2,3.2,fur);
-  }else{rr(-11,-24,22,19,9,fur);el(2,-13,6,7,'#fff5e8')}
+  }else if(form==='wet'){el(1,-14,18,12.5,fur);el(5,-12,11,9,'#fff5e8')}
+  else if(form==='dry'){rr(-7,-24,14,19,6,fur);for(const k of[-18,-14,-10])ln(dark,1.6,-4,k,0,k+2,4,k)}
+  else{rr(-11,-24,22,19,9,fur);el(2,-13,6,7,'#fff5e8')}
   po(dark,-15,-36,-13,-54,-2,-44);po(fur,1,-44,12,-54,15,-35);po('#ffb9c4',5,-44,11,-50,12.5,-41);
   el(0,-34,17,13.5,fur);el(5,-29.5,9,6.5,'#fff5e8');
   ln(dark,2.4,-3,-46,-2,-43,-2,-40);ln(dark,2.4,3,-46.5,3,-44,3,-41);ln(dark,2.4,-16,-34,-13,-34,-10,-33);
-  if(sick||dead){for(const e of[-3,9]){ln('#26343a',2,e-2.5,-38,e,-36,e+2.5,-34);ln('#26343a',2,e+2.5,-38,e,-36,e-2.5,-34)}}
+  if(form==='eye'){el(-2,-36,4.5,5,'#dbe6ea');el(-2,-36,2,2.4,'#a9bcc4');el(9,-36,4.5,5,'#e0922e');el(9,-36,1.4,3.6,'#18262b')}
+  else if(sick||dead){for(const e of[-3,9]){ln('#26343a',2,e-2.5,-38,e,-36,e+2.5,-34);ln('#26343a',2,e+2.5,-38,e,-36,e-2.5,-34)}}
   else for(const e of[-2,9]){el(e,-36,3.1,4,'#18262b');el(e+1,-37.5,1.1,1.3,'#fff')}
   po('#e8576f',2.5,-31.5,7.5,-31.5,5,-29);ln('#7b3a1c',1.3,1.5,-27.5,3.5,-26,5,-28.5,6.5,-26,8.5,-27.5);
   ln('#fff',1,12,-30,17,-31,21,-32);ln('#fff',1,12,-28,17,-27,21,-26);
@@ -179,16 +195,13 @@ function cat(x,y,{s=1,d=1,fur='#ff8f26',dark='#d9640c',doc=false,run=0,air=false
 function fishy(x,y){el(x-1,y,10,6,'#ffd23f');po('#f5a623',x+7,y,x+14,y-6,x+14,y+6);el(x-2,y-2,6,2,'#fff0a8');el(x-6,y-1,1.5,1.5,'#26343a')}
 function foe(f){
   g.save();g.translate(f.x,f.y);if(f.dead)g.scale(1.25,.25);
-  if(f.k==='k'){
-    const w=Math.sin(time*14)*3;g.scale(f.d,1);
-    for(const k of[-8,0,8])ln('#3a1420',2.6,k,-8,k+5,-5,k+w,0);
-    el(-2,-14,14,11,'#7c2a3c');el(-4,-17,9,6,'#a23e52');ln('#5b1c2b',2,-6,-24,-2,-14,-6,-4);
-    el(10,-14,7.5,7.5,'#5b1c2b');el(12,-16,3,3.4,'#fff');el(13,-16,1.5,1.8,'#111');ln('#5b1c2b',2,12,-21,14,-27,19,-26);po('#fff',11,-8,15,-9,13.5,-4);
-  }else{
-    for(let i=0;i<9;i++){const a=i*.698+(calm?0:time*.8);ln('#4f8f1f',3,Math.cos(a)*11,-14+Math.sin(a)*11,Math.cos(a)*15,-14+Math.sin(a)*15,Math.cos(a)*17,-14+Math.sin(a)*17);el(Math.cos(a)*17,-14+Math.sin(a)*17,2.8,2.8,'#c6ee55')}
-    el(0,-14,13,13,'#7cc32e');el(-3,-18,7,5,'#b0e35a');
-    for(const e of[-5,5]){el(e,-15,3.6,4,'#fff');el(e+f.d,-14,1.7,2,'#111')}ln('#24400c',2,-9,-21,-5,-20,-2,-18);ln('#24400c',2,9,-21,5,-20,2,-18);ln('#24400c',2,-4,-7,0,-10,4,-7);
-  }
+  // k = koronavirus kucing biasa (hijau, berjalan) · v = virus FIP bermutasi (merah, terbang)
+  const m=f.k==='v',[spike,tip,body,lite,ink]=m?['#a3122f','#ffb03b','#d92546','#ff6b7d','#4a0714']:['#4f8f1f','#c6ee55','#7cc32e','#b0e35a','#24400c'];
+  if(!m){const w=calm?0:Math.sin(time*14)*3;ln(ink,3.4,-5,-5,-6,-2,-6+w,0);ln(ink,3.4,5,-5,6,-2,6-w,0)}
+  for(let i=0;i<9;i++){const a=i*.698+(calm?0:time*(m?1.6:.5)),q=m?20:16;ln(spike,3,Math.cos(a)*10,-15+Math.sin(a)*10,Math.cos(a)*14,-15+Math.sin(a)*14,Math.cos(a)*q,-15+Math.sin(a)*q);el(Math.cos(a)*q,-15+Math.sin(a)*q,2.8,2.8,tip)}
+  el(0,-15,12.5,12.5,body);el(-3,-19,7,5,lite);
+  for(const e of[-5,5]){el(e,-16,3.6,4,'#fff');el(e+f.d,-15,1.7,2,'#111')}
+  if(m){ln(ink,2.4,-10,-23,-6,-22,-2,-19);ln(ink,2.4,10,-23,6,-22,2,-19);ln(ink,2,-4,-7,0,-11,4,-7)}else ln(ink,2,-3,-9,0,-8,3,-9);
   g.restore();
 }
 function clinic(x){
@@ -200,7 +213,7 @@ function clinic(x){
   rr(x+12,y-130,144,28,6,'#0a4a50');text('Cat Clinic',x+84,y-110,18,'#fff');
   rr(x+18,y-78,42,72,[21,21,0,0],'#0f8f96');rr(x+24,y-70,30,64,[15,15,0,0],'#0a4a50');el(x+49,y-34,2.5,2.5,'#ffd23f');
   rr(x+80,y-84,60,46,6,'#0f8f96');rr(x+84,y-80,52,38,4,'#ffe9a8');po('#26343a',x+98,y-42,x+98,y-60,x+102,y-55,x+110,y-55,x+114,y-60,x+114,y-42);
-  rr(x+103,y-30,16,5,1,'#e83e4c');rr(x+108.5,y-35.5,5,16,1,'#e83e4c');
+  rr(x+103,y-30,16,5,1,'#0f8f96');rr(x+108.5,y-35.5,5,16,1,'#0f8f96');
 }
 function tile(c,x,y){
   const px=x*T,py=y*T;
@@ -216,7 +229,8 @@ function tile(c,x,y){
     rr(px+.5,py+.5,31,31,4,'#f7ead2');rr(px+.5,py+23,31,8.5,[0,0,4,4],'#d8bf97');ln('#cfae7c',2,px+3,py+8,px+16,py+12,px+29,py+7);ln('#cfae7c',2,px+3,py+17,px+16,py+21,px+29,py+16);
   }else{
     const u=c==='u';rr(px+.5,py+.5,31,31,7,u?'#8fa3a6':'#0f8f96');rr(px+3,py+3,26,24,5,u?'#a9babc':'#fff');
-    if(!u){rr(px+13,py+7,6,16,1,'#e83e4c');rr(px+8,py+12,16,6,1,'#e83e4c')}
+    if(c==='V'){rr(px+6,py+10,20,11,5.5,'#ff8a1f');rr(px+16,py+10,10,11,[0,5.5,5.5,0],'#0a4a50');rr(px+9,py+12,12,2.5,1,'#ffffff99')}
+    else if(!u){rr(px+13,py+7,6,16,1,'#0f8f96');rr(px+8,py+12,16,6,1,'#0f8f96')}
   }
 }
 function backdrop(){
@@ -243,16 +257,17 @@ function draw(){
     for(let a=0;a<VW/T+1;a++){tile('G',a,10);tile('G',a,11)}
     g.fillStyle=L.soil2;g.fillRect(0,12*T,VW,VH);
     el(x,10*T+8,20*s,4*s,'#00000033');cat(x,10*T+6,{s,d:-1,doc:true});
-    foe({k:'k',x:x+(wide?s*30:92),y:10*T+4,d:-1});
+    foe({k:'k',x:x+(wide?s*30:92),y:10*T+4,d:-1});foe({k:'v',x:x+(wide?s*22:84),y:10*T-(wide?s*52:120),d:-1});
     g.restore();return;
   }
   const a=Math.max(0,Math.floor(cam/T)-1),b=Math.min(L.w,a+Math.ceil(VW/T)+3);
   clinic((L.w-6)*T-20);
   const m=L.mid*T,on=spawn>=m;rr(m-2,10*T-86,5,86,2,'#fff');po(on?'#ff8a1f':'#a9babc',m+3,10*T-84,m+42,10*T-70,m+3,10*T-56);
   for(let x=a;x<b;x++){for(let y=0;y<ROWS;y++)if(map[y][x]!==' ')tile(map[y][x],x,y);if(map[11][x]==='G')rr(x*T,12*T,T+.6,VH,0,L.soil2)}
+  for(const[x,t]of L.signs||[]){const X=x*T+16,Y=10*T;rr(X-2.5,Y-50,5,50,1,'#d8bf97');rr(X-58,Y-74,116,28,6,'#fff6e6');text(t,X,Y-55,15,'#08363b')}
   for(const f of fish)fishy(f.x,f.y+(calm?0:Math.sin(time*4+f.x)*3));
   const furs=[['#8d98a3','#5f6a75'],['#f4e3c8','#b98a58'],['#4c5560','#2d343c']];
-  for(const c of cats){cat(c.x,c.y,{s:.78,d:-1,fur:furs[c.n][0],dark:furs[c.n][1],sick:!c.ok});if(c.ok)text('♥',c.x,c.y-48,20,'#ff5d7e','#fff')}
+  for(const c of cats){cat(c.x,c.y,{s:.78,d:-1,fur:furs[c.n%3][0],dark:furs[c.n%3][1],sick:!c.ok,form:c.ok?'':c.form});if(c.ok)text('♥',c.x,c.y-48,20,'#ff5d7e','#fff')}
   foes.forEach(foe);
   if(h.dead||h.inv<=0||h.inv*10%2<1.2)cat(h.x,h.y,{d:h.d,doc:true,run:h.run,air:!h.ground,dead:!!h.dead});
   if(h.shield){el(h.x,h.y-26,31,35,'#b8ffe333');g.strokeStyle='#e4fff4';g.lineWidth=2.5;g.stroke()}
@@ -260,26 +275,28 @@ function draw(){
   g.restore();
 }
 function hud(){
-  const t=[`Lives ${lives}`,`Score ${score}`,`Patients ${cats.filter(c=>c.ok).length}/3`,`Level ${lv+1}/3`].join('|');
+  const t=[`Lives ${lives}`,`Score ${score}`,`Patients ${cats.filter(c=>c.ok).length}/${cats.length}`,`Level ${lv+1}/3`].join('|');
   if(hud.t!==t){hud.t=t;$('hud').innerHTML=t.split('|').map(s=>`<span>${s}</span>`).join('')}
 }
 
 // Skrin
 function show(s,title,body,btns){
   state=s;for(const k in key)key[k]=false;document.body.classList.toggle('title',s==='title');
-  $('h').textContent=title;$('p').textContent=body;$('btns').replaceChildren(...btns.map(([t,f,off])=>{const b=document.createElement('button');b.textContent=t;b.disabled=!!off;b.onclick=f;return b}));
+  $('h').textContent=title;$('p').textContent=body;$('btns').className='';tell();$('btns').replaceChildren(...btns.map(([t,f,off])=>{const b=document.createElement('button');b.textContent=t;b.disabled=!!off;b.onclick=f;return b}));
   $('over').hidden=false;if(document.hasFocus())$('btns').firstChild.focus({preventScroll:true}); // in an iframe, never take focus from the parent page
 }
 function play(){state='play';document.body.classList.remove('title');$('over').hidden=true;document.activeElement?.blur()}
 function start(i){score=0;lives=9;load(i);play()}
-function home(){load(0);show('title','Doctor Oyen','Help the cat doctor reach the clinic. Stomp fleas and viruses, collect fish, and treat 3 patients in every level. '+(matchMedia('(pointer:coarse)').matches?'Use the buttons below the screen.':'Arrow keys to move, Space to jump.')+(store.best?` Best score: ${store.best}.`:''),
+function home(){load(0);show('title','Doctor Oyen','Green cat coronavirus is common and usually mild. When it mutates (red), it can cause FIP. Stomp both, help the sick cats and learn how FIP is found and treated.\n'+(matchMedia('(pointer:coarse)').matches?'Use the buttons below the screen.':'Arrow keys to move, Space to jump.')+(store.best?` Best score: ${store.best}.`:''),
   [['Play',()=>start(0)],...LEVELS.slice(1).map((l,i)=>[`Level ${i+2}`,()=>start(i+1),store.open<i+2])])}
 function pause(){if(state==='play')show('pause','Paused','Doctor Oyen is taking a short break.',[['Resume',play],['Restart level',()=>start(lv)],['Main menu',home]])}
 function best(){store.best=Math.max(store.best,score);save()}
 function over(){best();show('over','Out of lives',`You scored ${score}. Cats have 9 lives, so try again!`,[['Try again',()=>start(lv)],['Main menu',home]])}
 function clear(){
-  const n=cats.filter(c=>c.ok).length,last=lv===2;store.open=Math.max(store.open,Math.min(3,lv+2));best();beep([523,659,784,1047,1319],'triangle');
-  show('clear',last?'All levels complete!':'You reached the clinic!',`${n} of 3 patients treated${n===3?', well done':''}. Score ${score}.`,last?[['Play again',()=>start(0)],['Main menu',home]]:[[`Go to level ${lv+2}: ${LEVELS[lv+1].name}`,()=>{load(lv+1);play()}],['Main menu',home]]);
+  const n=cats.filter(c=>c.ok).length,all=cats.length,last=lv===2,[q,opts,right,why]=L.quiz;store.open=Math.max(store.open,Math.min(3,lv+2));best();beep([523,659,784,1047,1319],'triangle');
+  const done=i=>{const ok=i===right;if(ok){score+=300;best()}
+  show('clear',ok?'Correct! +300':'Not quite',`${ok?'':`Answer: ${opts[right]}.\n`}${why}\n\n${n} of ${all} patients helped. Score ${score}.${last?' You finished all levels. This game is for learning only, so always follow your vet.':''}`,last?[['Play again',()=>start(0)],['Main menu',home]]:[[`Go to level ${lv+2}: ${LEVELS[lv+1].name}`,()=>{load(lv+1);play()}],['Main menu',home]])};
+  show('clear','Clinic question',q,opts.map((t,i)=>[t,()=>done(i)]));$('btns').className='quiz';
 }
 
 // Kawalan
