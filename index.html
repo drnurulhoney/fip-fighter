@@ -70,6 +70,13 @@ header .btn{min-height:44px;padding:8px 20px;font-size:16px}
 .note{font-size:15px;margin-top:16px}
 .tests{margin:18px 0 0;padding-left:20px}
 .tests li{padding:4px 0}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1.5px solid #e4ddd2}
+thead th{border-bottom:2px solid var(--ink)}
+tbody th{font-weight:700;width:24%}
+td:nth-child(2){width:32%}
+.sub{margin-top:clamp(36px,5vw,56px)}
+.early{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,5vw,64px);margin-top:44px;padding-top:32px;border-top:2px solid var(--y)}
 .stat{margin-top:22px;padding-top:18px;border-top:2px solid var(--y)}
 .stat b{display:block;font-size:44px;line-height:1;font-weight:800}
 
@@ -111,7 +118,10 @@ footer p{margin-top:10px;max-width:60ch}
 @media(max-width:900px){.forms{grid-template-columns:1fr 1fr}nav{display:none}
  .care ol{grid-template-columns:1fr;gap:26px}.care ol li{padding-left:42px}.care ol li::before{position:absolute;left:5px;top:4px}
  .care ol li:not(:last-child)::after{left:13px;right:auto;top:32px;bottom:-22px;width:2px;height:auto}}
-@media(max-width:640px){.hero .in,.split,.faq .in,footer .in{grid-template-columns:1fr}
+@media(max-width:640px){.early{grid-template-columns:1fr}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody tr{display:block;padding:14px 0;border-bottom:1.5px solid #e4ddd2}tbody th,tbody td,td:nth-child(2){display:block;width:auto;border:0;padding:2px 0}
+ .hero .in,.split,.faq .in,footer .in{grid-template-columns:1fr}
  .hero .t{padding:32px 0 0}.hero img{height:380px;object-position:50% 20%}.hero .more{margin-left:16px}
  .facts dl{grid-template-columns:1fr;gap:18px}}
 @media(max-width:1000px){.pays{grid-template-columns:1fr}}
@@ -162,6 +172,24 @@ footer p{margin-top:10px;max-width:60ch}
   <div><h3>Mata</h3><p>Warna iris berubah, mata keruh atau radang di dalam mata.</p></div>
   <div><h3>Saraf</h3><p>Jalan terhuyung-hayang, sawan atau perubahan tingkah laku.</p></div>
  </div>
+ <div class="early">
+  <div><h3>Pemeriksaan 2 minit di rumah, sekali seminggu</h3>
+   <ul class="tests">
+    <li><strong>Berat:</strong> timbang dan catat. Anak kucing sepatutnya terus bertambah berat.</li>
+    <li><strong>Selera dan tenaga:</strong> adakah kucing makan dan bermain seperti biasa?</li>
+    <li><strong>Perut:</strong> adakah ia membulat sedangkan tulang belakang makin terasa?</li>
+    <li><strong>Mata:</strong> bandingkan kedua-duanya. Lihat warna iris, saiz anak mata dan kekeruhan.</li>
+    <li><strong>Gusi dan telinga:</strong> adakah warnanya pucat atau kuning?</li>
+    <li><strong>Pergerakan:</strong> adakah kucing terhuyung, menggeletar atau senget kepala?</li>
+   </ul></div>
+  <div><h3>Beri perhatian lebih jika kucing</h3>
+   <ul class="tests">
+    <li>berumur bawah 2 tahun</li>
+    <li>baka tulen</li>
+    <li>baru dibawa pulang, berpindah, dimandulkan, divaksin atau sakit selesema</li>
+   </ul>
+   <p style="margin-top:16px"><strong>Buat temu janji vet segera</strong> jika kucing demam, kurang makan lebih sehari atau terus susut berat. Bawa catatan berat dan gambar perubahan yang anda nampak.</p></div>
+ </div>
  <p class="urgent"><strong>Susah bernafas, sawan atau langsung tidak mahu makan?</strong> Terus ke klinik veterinar sekarang. Jangan tunggu penghantaran ubat.</p>
 </div></section>
 
@@ -169,12 +197,12 @@ footer p{margin-top:10px;max-width:60ch}
  <div>
   <h2>Tiada satu ujian darah yang cukup untuk sahkan FIP</h2>
   <p>Doktor veterinar menggabungkan beberapa bukti, kerana jantung lemah, limfoma, toksoplasmosis dan jangkitan bakteria boleh kelihatan seperti FIP.</p>
+  <h3 style="margin-top:26px">Soalan untuk ditanya kepada vet</h3>
   <ul class="tests">
-   <li><strong>Pemeriksaan:</strong> demam, berat, mata, saraf dan warna gusi.</li>
-   <li><strong>Imbasan:</strong> X-ray atau ultrabunyi untuk mencari cecair.</li>
-   <li><strong>Darah:</strong> anemia, globulin tinggi, nisbah A:G rendah dan SAA tinggi.</li>
-   <li><strong>Cecair perut atau dada:</strong> warna, protein, sel dan PCR.</li>
-   <li><strong>Tisu:</strong> ujian yang paling hampir kepada pengesahan muktamad.</li>
+   <li>Adakah cecair di perut atau dada? Bolehkah sampelnya diuji?</li>
+   <li>Berapakah nisbah A:G dan bacaan AGP atau SAA?</li>
+   <li>Penyakit lain apa yang perlu ditolak dahulu?</li>
+   <li>Bila pemeriksaan atau imbasan perlu diulang?</li>
   </ul>
  </div>
  <div>
@@ -184,9 +212,26 @@ footer p{margin-top:10px;max-width:60ch}
    <div><span>Sel darah putih (PBMC)</span><b>28.6%</b><i style="--v:28.6%"></i></div>
    <div><span>Serum darah</span><b>15.4%</b><i style="--v:15.4%"></i></div>
   </div>
-  <p class="note">Kajian 92 kucing, <a href="https://doi.org/10.1177/1098612X15625354">Doenges et al. 2017</a>.</p>
+  <p class="note">Hasil berbeza mengikut makmal dan sampel. Beberapa kajian terbaharu mengesan virus dalam lebih 75% sampel darah penuh. Carta daripada kajian 92 kucing, <a href="https://doi.org/10.1177/1098612X15625354">Doenges et al. 2017</a>.</p>
   <p style="margin-top:14px"><strong>PCR darah negatif tidak menolak FIP.</strong> PCR positif sahaja juga tidak mencukupi, kerana ramai kucing sihat membawa virus ini.</p>
  </div>
+</div>
+<div class="in sub">
+ <h3>Ujian di klinik veterinar dan maksud keputusannya</h3>
+ <table>
+  <thead><tr><th scope="col">Ujian</th><th scope="col">Apa yang dicari</th><th scope="col">Cara memahami keputusan</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Pemeriksaan fizikal</th><td>Demam, berat, jaundis, mata, saraf dan cecair</td><td>Tanda boleh muncul kemudian, jadi pemeriksaan mungkin perlu diulang.</td></tr>
+   <tr><th scope="row">Ultrabunyi dan X-ray</th><td>Cecair, nodus limfa bengkak dan perubahan organ</td><td>Membantu vet mengambil sampel dari tempat yang betul.</td></tr>
+   <tr><th scope="row">Ujian cecair</th><td>Cecair kuning jernih dan melekit, protein, sel dan virus</td><td>Langkah paling berguna jika ada cecair. Nilainya lebih tinggi daripada ujian darah.</td></tr>
+   <tr><th scope="row">Ujian Rivalta</th><td>Protein radang dalam cecair</td><td>Negatif membantu menolak FIP. Positif juga boleh berlaku pada jangkitan bakteria atau limfoma.</td></tr>
+   <tr><th scope="row">Protein dan bilirubin darah</th><td>Globulin tinggi, albumin rendah, bilirubin tinggi</td><td>Nisbah A:G bawah 0.4 menyokong FIP. Atas 0.8, FIP sangat tidak mungkin.</td></tr>
+   <tr><th scope="row">AGP dan SAA</th><td>Penanda keradangan</td><td>AGP sering melebihi 1.5 mg/mL dalam FIP, tetapi had berbeza mengikut makmal dan penyakit lain juga boleh menaikkannya.</td></tr>
+   <tr><th scope="row">Ujian antibodi</th><td>Pendedahan kepada koronavirus kucing</td><td>Tidak boleh sahkan FIP. Tiada ujian antibodi khusus untuk FIP, walaupun ada yang dinamakan begitu.</td></tr>
+   <tr><th scope="row">Biopsi dan imunopewarnaan</th><td>Virus di dalam tisu yang rosak</td><td>Pengesahan paling muktamad, tetapi invasif dan tidak sesuai untuk setiap kucing yang sakit teruk.</td></tr>
+  </tbody>
+ </table>
+ <p class="note">Ringkasan daripada <a href="https://www.abcdcatsvets.org/guideline-for-feline-infectious-peritonitis/">garis panduan FIP ABCD</a>. Vet mentafsir semua keputusan bersama, bukan satu persatu.</p>
 </div></section>
 
 <section class="band care" id="rawatan"><div class="in">
@@ -284,7 +329,7 @@ footer p{margin-top:10px;max-width:60ch}
 <footer class="band"><div class="in">
  <div><span class="logo">FIP Fighter</span>
   <p>Maklumat di sini untuk pendidikan sahaja dan tidak menggantikan pemeriksaan, diagnosis atau preskripsi doktor veterinar.</p></div>
- <div><p>Sumber: <a href="https://catvets.com/wp-content/uploads/2025/09/FelineVMA_FIP_Guide_2025.pdf">FelineVMA FIP Guide 2025</a>, <a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-infectious-peritonitis">Cornell Feline Health Center</a>, <a href="https://www.msdvetmanual.com/en-au/cat-owners/disorders-affecting-multiple-body-systems-of-cats/feline-infectious-peritonitis-fip">MSD Veterinary Manual</a>, <a href="https://doi.org/10.1016/j.jfms.2009.08.005">Sharif et al. 2009</a>, <a href="https://doi.org/10.1177/1098612X15625354">Doenges et al. 2017</a>, <a href="https://doi.org/10.3390/v18040452">garis panduan ABCD 2026</a>.</p>
+ <div><p>Sumber: <a href="https://catvets.com/wp-content/uploads/2025/09/FelineVMA_FIP_Guide_2025.pdf">FelineVMA FIP Guide 2025</a>, <a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-infectious-peritonitis">Cornell Feline Health Center</a>, <a href="https://www.msdvetmanual.com/en-au/cat-owners/disorders-affecting-multiple-body-systems-of-cats/feline-infectious-peritonitis-fip">MSD Veterinary Manual</a>, <a href="https://doi.org/10.1016/j.jfms.2009.08.005">Sharif et al. 2009</a>, <a href="https://doi.org/10.1177/1098612X15625354">Doenges et al. 2017</a>, <a href="https://doi.org/10.3390/v18040452">Tasker et al. 2026 (ABCD)</a>, <a href="https://www.abcdcatsvets.org/guideline-for-feline-infectious-peritonitis/">garis panduan FIP ABCD</a>.</p>
   <p>Foto dari Unsplash: <a href="https://unsplash.com/photos/a-cat-sitting-on-top-of-a-table-with-a-yellow-background-rE3Zk4pWY20">kucing Bengal</a>, <a href="https://unsplash.com/photos/a-white-cat-being-examined-by-a-vet-BATIVPqWwqw">pemeriksaan veterinar</a>, <a href="https://unsplash.com/photos/person-holding-orange-tabby-cat-00MAHmixauc">kucing oren</a>.</p></div>
 </div></footer>
 
