@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Diari rawatan FIP</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Diari FIP">
+<meta name="theme-color" content="#ffc83d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc83d'/%3E%3Cpath d='M7 6l6 5h6l6-5v13a9 8 0 0 1-18 0z' fill='%23271a3a'/%3E%3C/svg%3E">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1a1226);--ink:light-dark(#271a3a,#f3edfb);--soft:light-dark(#655a76,#b9adcb);
+--band:light-dark(#ffc83d,#3a2656);--bandink:light-dark(#271a3a,#fff);--bandsoft:light-dark(#4d3b1d,#d9cbee);
+--panel:light-dark(#f6f2fb,#261b36);--line:light-dark(#ddd3ea,#463658);--field:light-dark(#fff,#1a1226);
+--act:light-dark(#5a2bb8,#c3a5ff);--actink:light-dark(#fff,#1f1033);--bad:light-dark(#b3182f,#ff94a0);
+--cat:light-dark(#271a3a,#ffc83d);--catline:light-dark(#574770,#c78d12);--cell:light-dark(#fff3cf,#53397a)}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.big{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h2{font-size:26px}h3{font-size:19px}p{margin:0}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
+.band{background:var(--band);color:var(--bandink)}
+.band .soft{color:var(--bandsoft)}
+.soft{color:var(--soft)}.small{font-size:14px}.bad{color:var(--bad);font-weight:700}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+header select{width:auto;max-width:60vw;font-weight:700}
+header h1{font-size:20px;flex:1}
+main{padding-bottom:32px}
+section{padding-block:24px;display:grid;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+button,.btn{font:700 16px/1.2 "Nunito Sans",system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:2px solid var(--act);background:var(--act);color:var(--actink);cursor:pointer}
+button.alt{background:transparent;color:var(--act)}
+.band button.alt{border-color:var(--bandink);color:var(--bandink)}
+button.del{border-color:var(--bad);background:transparent;color:var(--bad)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.band :focus-visible{outline-color:var(--bandink)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:680px;margin:auto}
+nav button{background:none;border:0;border-radius:0;color:var(--soft);font-size:14px;padding:18px 2px;min-height:60px}
+nav button[aria-current=page]{color:var(--act);box-shadow:inset 0 4px var(--act)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;width:100%}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;accent-color:var(--act);margin:0;flex:none}
+label{display:grid;gap:4px;font-weight:600;align-content:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+.chips label:has(:checked){border-color:var(--act);background:var(--panel)}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0 0 6px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.wide{grid-column:1/-1}
+dialog{width:min(720px,100vw);max-width:100vw;max-height:94dvh;border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#120a1ecc}
+dialog form{display:grid;gap:18px;padding:22px max(16px,3vw) 0}
+.foot{position:sticky;bottom:0;background:var(--bg);padding-block:12px 16px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){dialog{margin:auto 0 0;border-radius:20px 20px 0 0}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:28px;padding-block:12px 28px;align-items:center}
+.big{font-size:clamp(46px,9vw,76px);line-height:1}
+.days{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:5px;margin-block:18px 8px}
+.days button{aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:28%;background:var(--cell);color:var(--bandink);font-size:12px;line-height:1}
+.days .ok{background:var(--bandink);color:var(--band)}
+.days .miss{box-shadow:inset 0 0 0 2px var(--bandink);background:transparent}
+.days .now{outline:3px solid var(--bandink);outline-offset:2px}
+.days :disabled{cursor:default;color:var(--bandsoft)}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}.days button{font-size:11px}}
+.map{position:relative;width:200px;height:300px;margin:auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map label,.map i{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;align-content:center;font:700 14px/1 "Nunito Sans",sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--catline)}
+.map label{cursor:pointer}
+.map input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.map label:has(:checked){background:var(--act);color:var(--actink);border-color:var(--bg)}
+.map label:has(:focus-visible){outline:3px solid var(--act);outline-offset:2px}
+.map i{width:34px;height:34px;margin:-17px 0 0 -17px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px}
+.stats b{display:block;font:600 27px/1.2 Fredoka,sans-serif}
+.item{border-top:1px solid var(--line);padding-block:14px;display:grid;gap:5px}
+.item .row button{min-height:40px;padding:6px 14px;font-size:14px}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+.warn{background:var(--panel);border-radius:12px;padding:12px 14px}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:5px 9px;font-size:13px;white-space:nowrap;transform:translate(-50%,-125%)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{white-space:nowrap}td{overflow-wrap:break-word}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,.8fr) minmax(0,.8fr);gap:6px;align-items:center}
+.lab input,.lab select{padding:6px;font-size:16px}
+.lab span{font-weight:600;font-size:14px}
+@media(max-width:600px){.lab{grid-template-columns:repeat(4,minmax(0,1fr))}.lab .n{grid-column:1/-1;margin-top:6px}.lab .h:first-child{display:none}}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.thumbs a{color:var(--act);font-weight:700;overflow-wrap:anywhere}
+.thumbs img{height:110px;max-width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+.empty{text-align:center;justify-items:center;padding-block:32px}
+#rep h3{margin-top:14px}
+[hidden]{display:none!important}
+@media print{
+:root{color-scheme:light}
+@page{margin:14mm}
+body{padding:0;font-size:12px}header,nav,.noprint,.tip{display:none!important}
+.wrap{max-width:none;padding:0}table{font-size:10.5px}th,td{padding:3px 5px}tr,.item,img,.chart{break-inside:avoid}
+.scroll{overflow:visible}.thumbs{display:block}.thumbs img{height:auto;max-height:230mm;max-width:100%;margin-block:8px}
+}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><h1>Diari rawatan FIP</h1><select id="catsel" aria-label="Pilih kucing"></select></div></header>
+<main id="main"></main>
+<nav aria-label="Menu utama"><div id="tabs"></div></nav>
+<dialog id="dlg" aria-labelledby="dlgtitle"></dialog>
+<script>
+'use strict';
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Senarai tetap ---------- */
+const SITES = {tengkuk:['Tengkuk',50,33],bahuL:['Bahu kiri',33,42],bahuR:['Bahu kanan',67,42],rusukL:['Rusuk kiri',31,56],rusukR:['Rusuk kanan',69,56],pinggangL:['Pinggang kiri',31,70],pinggangR:['Pinggang kanan',69,70],pehaL:['Peha kiri',27,84],pehaR:['Peha kanan',73,84]};
+const siteName = s => SITES[s]?.[0] || (s === 'lain' ? 'Lain-lain (rujuk nota)' : '');
+const FORMS = {suntikan:'Suntikan',oral:'Oral',tiada:'Tiada dos'};
+const APPETITE = ['Tiada','Kurang','Normal','Kuat'], ENERGY = ['Lemah','Kurang aktif','Normal','Aktif'];
+const URGENT = ['Sesak nafas','Sawan'];
+const SYMPTOMS = ['Muntah','Cirit-birit','Kuning (jaundis)','Perut kembung / berair','Masalah mata','Jalan tidak stabil','Luka / bengkak tapak suntikan',...URGENT];
+const FIPTYPES = ['Basah (effusive)','Kering (non-effusive)','Okular (mata)','Neurologi','Campuran','Belum pasti'];
+const TESTS = ['Ujian darah (CBC / biokimia)','FCoV / FIP PCR','FCoV antibodi (titer)','Rivalta','Analisis cecair (efusi)','Ultrasound','X-ray','FIV / FeLV','Biopsi / sitologi / IHC','Ujian air kencing','Lain-lain'];
+const RESULTS = ['Positif','Negatif','Tidak muktamad','Menunggu keputusan'];
+const LABS = [['HCT','HCT / PCV','%','L/L'],['RBC','RBC','10¹²/L','M/µL'],['HGB','Hemoglobin','g/L','g/dL'],['WBC','WBC','10⁹/L','K/µL'],['NEU','Neutrofil','10⁹/L','K/µL','%'],['LYM','Limfosit','10⁹/L','K/µL','%'],['PLT','Platelet','10⁹/L','K/µL'],
+['TP','Jumlah protein','g/L','g/dL'],['ALB','Albumin','g/L','g/dL'],['GLOB','Globulin','g/L','g/dL'],['AG','Nisbah A:G','nisbah'],['TBIL','Bilirubin','µmol/L','mg/dL'],['ALT','ALT','U/L'],['AST','AST','U/L'],['ALP','ALP','U/L'],
+['UREA','Urea / BUN','mmol/L','mg/dL'],['CREA','Kreatinin','µmol/L','mg/dL'],['SDMA','SDMA','µg/dL'],['GLU','Glukosa','mmol/L','mg/dL'],['SAA','SAA','µg/mL','mg/L'],['AGP','AGP','µg/mL','mg/mL']];
+const FILETYPES = ['image/jpeg','image/png','image/webp','image/gif','application/pdf']; // SVG/HTML ditolak: boleh jalankan skrip
+
+/* ---------- Tarikh dan kiraan ---------- */
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date; return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const utc = s => Date.parse(s + 'T00:00:00Z');
+const addDays = (s, n) => new Date(utc(s) + n * 864e5).toISOString().slice(0, 10);
+const diff = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
+const dayNo = (start, date) => diff(start, date) + 1;
+const show = s => s ? s.split('-').reverse().join('/') : '';
+const num = v => v === '' || v == null || !Number.isFinite(+v) ? null : +v;
+const r = (n, d = 2) => +n.toFixed(d);
+const byTime = (a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''));
+function dayLabel(c, date) {
+  if (!c.start) return '';
+  const n = dayNo(c.start, date);
+  return n < 1 ? 'Sebelum rawatan' : n > c.plan ? `Pemerhatian hari ${n - c.plan}` : `Hari ${n}`;
+}
+// Berat rekod itu sendiri, atau berat terakhir sebelum rekod itu
+function weightAt(log, logs) {
+  if (num(log.weight)) return num(log.weight);
+  return num(logs.filter(l => num(l.weight) && l.id !== log.id && byTime(l, log) <= 0).sort(byTime).at(-1)?.weight);
+}
+function dose(log, logs) {
+  if (log.form === 'tiada' || !num(log.strength) || !num(log.amount)) return null;
+  const mg = log.strength * log.amount, w = weightAt(log, logs);
+  return {mg: r(mg), perKg: w ? r(mg / w, 1) : null};
+}
+const flag = x => num(x.v) == null ? '' : num(x.min) != null && +x.v < +x.min ? '↓ Rendah' : num(x.max) != null && +x.v > +x.max ? '↑ Tinggi' : '';
+
+/* ---------- Simpanan (IndexedDB pada peranti) ---------- */
+const STORES = ['cats','logs','tests'];
+const S = {cats:[], logs:[], tests:[], cat:null, tab:'utama', param:'weight', range:'all', q:''};
+let idb;
+const openDB = () => new Promise((ok, no) => {
+  const q = indexedDB.open('diari-fip', 1);
+  q.onupgradeneeded = () => STORES.forEach(s => q.result.createObjectStore(s, {keyPath:'id'}));
+  q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error);
+});
+// fn menerima transaksi; semua perubahan berjaya bersama atau tiada langsung
+const tx = (fn) => new Promise((ok, no) => {
+  const t = idb.transaction(STORES, 'readwrite');
+  t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error); fn(t);
+});
+const all = s => new Promise((ok, no) => { const q = idb.transaction(s).objectStore(s).getAll(); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+async function load() {
+  [S.cats, S.logs, S.tests] = await Promise.all(STORES.map(all));
+  S.logs.sort(byTime); S.tests.sort(byTime);
+  if (!S.cats.some(c => c.id === S.cat)) S.cat = S.cats[0]?.id ?? null;
+}
+const save = async (store, obj) => { await tx(t => t.objectStore(store).put(obj)); await load(); render(); };
+const pref = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
+const cat = () => S.cats.find(c => c.id === S.cat);
+const mine = s => S[s].filter(x => x.cat === S.cat);
+
+/* ---------- Fail lampiran ---------- */
+const urls = new WeakMap;
+const urlOf = b => { if (!urls.has(b)) urls.set(b, URL.createObjectURL(b)); return urls.get(b); };
+const thumbs = files => files?.length ? `<div class="thumbs">${files.map(f => `<a href="${urlOf(f.blob)}" target="_blank" rel="noopener">${f.blob.type.startsWith('image/') ? `<img src="${urlOf(f.blob)}" alt="${esc(f.name)}">` : esc(f.name)}</a>`).join('')}</div>` : '';
+async function prepFile(f) {
+  if (f.type.startsWith('image/') && f.type !== 'image/gif') {
+    try { // kecilkan foto telefon; 2200px masih jelas untuk baca laporan makmal
+      const b = await createImageBitmap(f), k = Math.min(1, 2200 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+      c.width = b.width * k; c.height = b.height * k;
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(b, 0, 0, c.width, c.height);
+      const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .87));
+      if (blob) return {name:f.name, blob};
+    } catch {}
+  }
+  if (!FILETYPES.includes(f.type)) throw Error(`"${f.name}" tidak disokong. Guna JPG, PNG atau PDF.`);
+  return {name:f.name, blob:new Blob([f], {type:f.type})};
+}
+
+/* ---------- Peta badan kucing ---------- */
+const CAT = `<svg viewBox="0 0 200 300" aria-hidden="true"><path d="M104 268c4 26 34 30 46 12 8-13-4-24-12-15" fill="none" stroke="var(--cat)" stroke-width="13" stroke-linecap="round"/>
+<g fill="var(--cat)"><ellipse cx="42" cy="118" rx="13" ry="25" transform="rotate(24 42 118)"/><ellipse cx="158" cy="118" rx="13" ry="25" transform="rotate(-24 158 118)"/><ellipse cx="40" cy="256" rx="17" ry="30" transform="rotate(18 40 256)"/><ellipse cx="160" cy="256" rx="17" ry="30" transform="rotate(-18 160 256)"/>
+<path d="M100 78c40 0 54 34 54 70 0 24 14 52 10 86-3 28-26 42-64 42s-61-14-64-42c-4-34 10-62 10-86 0-36 14-70 54-70z"/><path d="M59 12l26 16h30l26-16 3 42c0 26-20 38-44 38S56 80 56 54z"/></g>
+<g fill="none" stroke="var(--catline)" stroke-width="5" stroke-linecap="round"><path d="M100 30v16M88 32v10M112 32v10M88 128h24M85 158h30M85 188h30M88 218h24"/></g></svg>`;
+function siteAges(date, skip) {
+  const o = {};
+  for (const l of mine('logs')) if (l.form === 'suntikan' && l.site && l.id !== skip && l.date <= date) o[l.site] = diff(l.date, date);
+  return o;
+}
+const mapView = ages => `<div class="map">${CAT}${Object.entries(SITES).filter(([k]) => k in ages).map(([k,[n,x,y]]) => `<i style="left:${x}%;top:${y}%" title="${n}">${ages[k]}</i>`).join('')}</div>`;
+
+/* ---------- Carta garis ---------- */
+function series(key) {
+  if (key === 'weight' || key === 'temp') return {name: key === 'weight' ? 'Berat' : 'Suhu', unit: key === 'weight' ? 'kg' : '°C', pts: mine('logs').filter(l => num(l[key]) != null).map(l => ({d:l.date, v:+l[key]}))};
+  if (key === 'perKg') return {name:'Dos setiap kali', unit:'mg/kg', pts: mine('logs').map(l => ({d:l.date, v:dose(l, mine('logs'))?.perKg})).filter(p => p.v != null)};
+  const [code, unit] = key.split('|');
+  return {name: LABS.find(l => l[0] === code)?.[1] || code, unit, pts: mine('tests').filter(t => t.labs?.[code] && t.labs[code].u === unit && num(t.labs[code].v) != null).map(t => ({d:t.date, v:+t.labs[code].v}))};
+}
+function labRows() { // satu baris bagi setiap parameter + unit
+  const m = new Map;
+  for (const t of mine('tests')) for (const [code, name] of LABS) { const x = t.labs?.[code]; if (x && num(x.v) != null) m.set(code + '|' + x.u, `${name} (${x.u})`); }
+  const order = k => LABS.findIndex(l => l[0] === k.split('|')[0]);
+  return [...m].sort((a, b) => order(a[0]) - order(b[0]));
+}
+function chart(el, s) {
+  if (!s.pts.length) { el.innerHTML = `<p class="soft">Belum ada data untuk ${esc(s.name.toLowerCase())}.</p>`; return; }
+  const W = Math.max(280, el.clientWidth), H = 220, L = 46, R = 18, T = 26, B = 30;
+  const vs = s.pts.map(p => p.v); let lo = Math.min(...vs), hi = Math.max(...vs);
+  const padv = (hi - lo) * .15 || Math.abs(hi) * .1 || 1; lo = Math.max(0, lo - padv); hi += padv;
+  const d0 = s.pts[0].d, span = diff(d0, s.pts.at(-1).d);
+  const X = d => span ? L + 8 + diff(d0, d) / span * (W - L - R - 8) : (W + L) / 2, Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const dec = hi - lo < 3 ? 2 : hi - lo < 30 ? 1 : 0, ticks = [0,1,2,3].map(i => lo + (hi - lo) * i / 3);
+  const last = s.pts.at(-1), P = s.pts.map(p => [X(p.d), Y(p.v)]);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Carta ${esc(s.name)}: ${vs[0]} hingga ${last.v} ${esc(s.unit)}" font-size="13" font-family="Nunito Sans,sans-serif">
+<g fill="var(--soft)">${ticks.map(t => `<path d="M${L} ${Y(t)}H${W-R}" stroke="var(--line)"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end">${t.toFixed(dec)}</text>`).join('')}
+<text x="${span ? L : X(d0)}" y="${H-6}" ${span ? '' : 'text-anchor="middle"'}>${show(d0)}</text>${span ? `<text x="${W-R}" y="${H-6}" text-anchor="end">${show(last.d)}</text>` : ''}</g>
+<polyline points="${P.map(p => p.join()).join(' ')}" fill="none" stroke="var(--act)" stroke-width="2" stroke-linejoin="round"/>
+${P.length < 25 ? P.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--act)" stroke="var(--bg)" stroke-width="2"/>`).join('') : ''}
+<circle id="dot" cx="${P.at(-1)[0]}" cy="${P.at(-1)[1]}" r="5.5" fill="var(--act)" stroke="var(--bg)" stroke-width="2"/>
+<text x="${P.at(-1)[0]}" y="${P.at(-1)[1]-11}" text-anchor="${span ? 'end' : 'middle'}" fill="var(--ink)" font-weight="700">${last.v} ${esc(s.unit)}</text></svg><div class="tip" hidden></div>`;
+  const tip = $('.tip', el), dot = $('#dot', el), svg = $('svg', el);
+  svg.onpointermove = e => {
+    const k = W / svg.clientWidth, x = (e.clientX - svg.getBoundingClientRect().left) * k;
+    let i = 0; P.forEach((p, j) => { if (Math.abs(p[0] - x) < Math.abs(P[i][0] - x)) i = j; });
+    tip.hidden = false; tip.textContent = `${show(s.pts[i].d)}: ${s.pts[i].v} ${s.unit}`;
+    tip.style.left = Math.min(Math.max(P[i][0] / k, 80), svg.clientWidth - 80) + 'px'; tip.style.top = P[i][1] / k + 'px';
+    dot.setAttribute('cx', P[i][0]); dot.setAttribute('cy', P[i][1]);
+  };
+  svg.onpointerleave = () => { tip.hidden = true; dot.setAttribute('cx', P.at(-1)[0]); dot.setAttribute('cy', P.at(-1)[1]); };
+}
+const paramSelect = () => `<select id="param" aria-label="Pilih data carta" style="width:auto;max-width:100%">${[['weight','Berat (kg)'],['temp','Suhu (°C)'],['perKg','Dos setiap kali (mg/kg)'],...labRows()].map(([k,n]) => `<option value="${esc(k)}" ${k === S.param ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+
+/* ---------- Paparan ---------- */
+const opt = (list, v, blank) => (blank != null ? `<option value="">${blank}</option>` : '') + list.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('');
+const doseText = (l, logs) => {
+  if (l.form === 'tiada') return 'Tiada dos';
+  const d = dose(l, logs), u = l.unit === 'biji' ? 'biji' : 'ml';
+  return [FORMS[l.form], l.drug, l.brand, num(l.strength) && `${l.strength} mg/${u}`, num(l.amount) && `${l.amount} ${u}`, d && `= ${d.mg} mg${d.perKg ? ` (${d.perKg} mg/kg)` : ''}`].filter(Boolean).join(' · ');
+};
+const obs = l => [num(l.weight) && `Berat ${l.weight} kg`, num(l.temp) && `Suhu ${l.temp} °C`, l.appetite && `Selera ${l.appetite.toLowerCase()}`, l.energy && `Tenaga ${l.energy.toLowerCase()}`].filter(Boolean).join(' · ');
+const isDose = l => l.form !== 'tiada';
+const missedDays = (c, until) => {
+  if (!c.start) return [];
+  const got = new Set(mine('logs').filter(isDose).map(l => l.date)), out = [];
+  for (let i = 0; i < c.plan; i++) { const d = addDays(c.start, i); if (d > until) break; if (!got.has(d)) out.push(d); }
+  return out;
+};
+
+const V = {
+utama() {
+  const c = cat(), logs = mine('logs'), t = today(), n = c.start ? dayNo(c.start, t) : null;
+  const w = logs.filter(l => num(l.weight)), doses = logs.filter(isDose), byDate = new Set(doses.map(l => l.date));
+  const missed = missedDays(c, addDays(t, -1)), ages = siteAges(t), now = doses.filter(l => l.date === t);
+  const head = !c.start ? ['Belum mula','Isi tarikh mula rawatan dalam Profil.'] : n < 1 ? [`${1-n} hari lagi`,`Rawatan bermula ${show(c.start)}`] : n > c.plan ? [`Hari ${n - c.plan}`,`Tempoh pemerhatian. Rawatan ${c.plan} hari tamat ${show(addDays(c.start, c.plan-1))}.`] : [`Hari ${n}`,`daripada ${c.plan} hari rawatan. Jangka tamat ${show(addDays(c.start, c.plan-1))}.`];
+  const lastBk = pref('fip-backup'), old = logs.length > 6 && (!lastBk || diff(lastBk, t) > 7);
+  return `<div class="band"><div class="wrap hero" ${Object.keys(ages).length ? '' : 'style="grid-template-columns:minmax(0,1fr)"'}><div>
+<p class="soft">${esc(c.name)}${c.type ? ', FIP ' + esc(c.type.toLowerCase()) : ''}</p><p class="big">${head[0]}</p><p>${head[1]}</p>
+${c.start ? `<div class="days">${Array.from({length:c.plan}, (_, i) => { const d = addDays(c.start, i), ok = byDate.has(d), miss = !ok && d < t;
+  return `<button class="${ok ? 'ok' : miss ? 'miss' : ''} ${d === t ? 'now' : ''}" data-act="day" data-id="${d}" ${d > t ? 'disabled' : ''} aria-label="Hari ${i+1}, ${show(d)}: ${ok ? 'dos direkod' : miss ? 'tiada rekod dos' : d === t ? 'hari ini' : 'akan datang'}">${i+1}</button>`; }).join('')}</div>
+<p class="small soft">Petak penuh: dos direkod. Petak bergaris: tiada rekod dos. Tekan petak untuk isi atau lihat hari itu.</p>` : ''}
+<div class="row" style="margin-top:14px"><button data-act="log">Tambah rekod hari ini</button><span>${now.length ? `${now.length} dos sudah direkod hari ini` : 'Belum ada dos direkod hari ini'}</span></div></div>
+${Object.keys(ages).length ? `<div>${mapView(ages)}<p class="small soft" style="text-align:center">Bilangan hari sejak setiap tapak disuntik</p></div>` : ''}</div></div>
+<section class="wrap">${old ? `<div class="warn row between"><span>${lastBk ? `Sandaran terakhir ${show(lastBk)}.` : 'Belum pernah buat sandaran.'} Data hanya ada pada peranti ini.</span><button class="alt" data-act="export">Simpan sandaran</button></div>` : ''}
+<div class="stats"><div><b>${w.length ? w.at(-1).weight + ' kg' : 'Tiada'}</b>Berat terkini${w.length > 1 ? ` (${(d => (d > 0 ? '+' : '') + d)(r(w.at(-1).weight - w[0].weight))} kg sejak rekod pertama)` : ''}</div>
+<div><b>${doses.length}</b>Dos direkod</div><div><b>${missed.length}</b>Hari tiada rekod dos</div><div><b>${mine('tests').length}</b>Rekod ujian</div></div>
+<div class="row between"><h2>Perkembangan</h2>${paramSelect()}</div><div class="chart" id="chart"></div></section>`;
+},
+log() {
+  const c = cat(), logs = mine('logs'), q = S.q.toLowerCase();
+  const list = logs.filter(l => !q || [show(l.date), dayLabel(c, l.date), doseText(l, logs), siteName(l.site), (l.symptoms || []).join(' '), l.notes].join(' ').toLowerCase().includes(q)).reverse();
+  return `<section class="wrap"><div class="row between"><h2>Log harian</h2><button data-act="log">Tambah rekod</button></div>
+${logs.length ? `<input id="q" type="search" placeholder="Cari tarikh, simptom, nota" aria-label="Cari log" value="${esc(S.q)}">` : '<p class="soft">Belum ada rekod. Tambah rekod pertama selepas dos hari ini.</p>'}
+<div>${list.map(l => `<article class="item"><div class="row between"><h3>${dayLabel(c, l.date) || show(l.date)} <span class="soft small">${show(l.date)} ${esc(l.time)}</span></h3><button class="alt" data-act="log" data-id="${esc(l.id)}">Edit</button></div>
+<p>${esc(doseText(l, logs))}${l.form === 'suntikan' && l.site ? `. Tapak: ${siteName(l.site)}` : ''}</p>${obs(l) ? `<p class="soft">${esc(obs(l))}</p>` : ''}${l.symptoms?.length ? `<p class="bad">${esc(l.symptoms.join(', '))}</p>` : ''}${l.notes ? `<p class="note">${esc(l.notes)}</p>` : ''}</article>`).join('') || (q ? '<p class="soft">Tiada rekod sepadan.</p>' : '')}</div></section>`;
+},
+ujian() {
+  const c = cat();
+  return `<section class="wrap"><div class="row between"><h2>Ujian dan keputusan</h2><button data-act="test">Tambah ujian</button></div>
+${mine('tests').length ? '' : '<p class="soft">Simpan keputusan darah, PCR, Rivalta, ultrasound dan lain-lain di sini, bersama foto atau PDF laporan.</p>'}
+<div>${[...mine('tests')].reverse().map(t => testCard(t, c, true)).join('')}</div></section>`;
+},
+laporan() {
+  const c = cat(), t = today(), from = S.range === 'all' ? '' : addDays(t, 1 - S.range), logs = mine('logs'), inR = x => x.date >= from;
+  const L = logs.filter(inR), T = mine('tests').filter(inR), w = L.filter(l => num(l.weight)), missed = missedDays(c, addDays(t, -1)).filter(d => d >= from), rows = labRows();
+  const blood = T.filter(x => x.labs && Object.keys(x.labs).length);
+  const info = [['Jenis FIP',c.type],['Jantina',c.sex],['Tarikh lahir',show(c.birth)],['Baka',c.breed],['Tarikh diagnosis',show(c.diag)],['Mula rawatan',show(c.start)],['Tempoh dirancang',c.start && c.plan + ' hari'],['Status hari ini',dayLabel(c, t)],['Vet',[c.vet,c.clinic,c.phone].filter(Boolean).join(', ')],['Penyakit / alahan / ubat lain',c.medical]].filter(x => x[1]);
+  return `<section class="wrap" id="rep"><div class="row between noprint"><label style="display:flex;align-items:center;gap:8px">Tempoh <select id="range" style="width:auto">${[['all','Semua'],['7','7 hari'],['14','14 hari'],['30','30 hari']].map(([v,n]) => `<option value="${v}" ${v === S.range ? 'selected' : ''}>${n}</option>`).join('')}</select></label><button data-act="print">Cetak / simpan PDF</button></div>
+<div><h2>Laporan rawatan: ${esc(c.name)}</h2><p class="soft">Dijana ${show(t)}${from ? `, meliputi ${show(from)} hingga ${show(t)}` : ''}. Direkod sendiri oleh pemilik.</p></div>
+<table>${info.map(([k,v]) => `<tr><th>${k}</th><td class="note">${esc(v)}</td></tr>`).join('')}</table>
+<div class="stats"><div><b>${w.length ? w[0].weight + (w.length > 1 ? ' → ' + w.at(-1).weight : '') + ' kg' : 'Tiada'}</b>Berat dalam tempoh ini</div><div><b>${L.filter(isDose).length}</b>Dos direkod</div><div><b>${missed.length}</b>Hari tiada rekod dos</div></div>
+${missed.length ? `<p><b>Tarikh tiada rekod dos:</b> ${missed.map(show).join(', ')}</p>` : ''}
+<h3>Berat badan (kg)</h3><div class="chart" id="repchart"></div>
+${blood.length ? `<h3>Trend ujian darah</h3><p class="small soft">Tanda rendah / tinggi ikut julat rujukan yang ditulis pada laporan makmal.</p><div class="scroll"><table><tr><th>Parameter</th>${blood.map(b => `<th>${show(b.date)}<br><span class="soft">${dayLabel(c, b.date)}</span></th>`).join('')}</tr>${rows.map(([k,n]) => { const [code,u] = k.split('|'), cells = blood.map(b => b.labs[code]?.u === u ? b.labs[code] : null); return cells.some(Boolean) ? `<tr><th>${esc(n)}</th>${cells.map(x => `<td class="num">${x ? esc(x.v) + (flag(x) ? ` <span class="bad">${flag(x)}</span>` : '') : ''}</td>`).join('')}</tr>` : ''; }).join('')}</table></div>` : ''}
+<h3>Log harian</h3>${L.length ? `<div class="scroll"><table><thead><tr><th>Tarikh</th><th>Hari</th><th>Berat</th><th>Ubat dan dos</th><th>Tapak</th><th>Pemerhatian</th><th>Nota</th></tr></thead><tbody>${L.map(l => `<tr><td class="num">${show(l.date)}<br>${esc(l.time)}</td><td>${dayLabel(c, l.date)}</td><td class="num">${num(l.weight) ? esc(l.weight) + ' kg' : ''}</td><td>${esc(doseText(l, logs))}</td><td>${l.form === 'suntikan' ? siteName(l.site) : ''}</td><td>${esc(obs({...l, weight:''}))}${l.symptoms?.length ? `<br><span class="bad">${esc(l.symptoms.join(', '))}</span>` : ''}</td><td class="note">${esc(l.notes)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="soft">Tiada rekod dalam tempoh ini.</p>'}
+${T.length ? `<h3>Butiran ujian dan lampiran</h3><div>${T.map(x => testCard(x, c, false)).join('')}</div>` : ''}</section>`;
+},
+profil() {
+  const c = cat(), bk = pref('fip-backup');
+  return `<section class="wrap"><div class="row between"><h2>${esc(c.name)}</h2><div class="row"><button data-act="cat" data-id="${esc(c.id)}">Edit profil</button><button class="alt" data-act="cat">Tambah kucing</button></div></div>
+<table>${[['Jenis FIP',c.type],['Jantina',c.sex],['Tarikh lahir',show(c.birth)],['Baka',c.breed],['Tarikh diagnosis',show(c.diag)],['Mula rawatan',show(c.start)],['Tempoh dirancang',c.plan + ' hari'],['Doktor vet',c.vet],['Klinik',c.clinic],['Telefon klinik',c.phone],['Penyakit / alahan / ubat lain',c.medical]].map(([k,v]) => `<tr><th>${k}</th><td class="note">${esc(v) || '<span class="soft">Belum diisi</span>'}</td></tr>`).join('')}</table></section>
+<section class="wrap"><h2>Sandaran data</h2><p>Semua data disimpan pada peranti dan browser ini sahaja. Simpan sandaran selalu, terutama sebelum tukar telefon atau kosongkan data browser. ${bk ? `Sandaran terakhir: ${show(bk)}.` : 'Belum pernah buat sandaran.'}</p>
+<div class="row"><button data-act="export">Simpan sandaran</button><button class="alt" data-act="import">Pulihkan sandaran</button></div><input id="imp" type="file" accept=".json,application/json" hidden><p><a href="../" style="color:var(--act);font-weight:700">Kembali ke laman FIP Fighter</a></p></section>`;
+}};
+function testCard(t, c, edit) {
+  const labs = LABS.filter(([k]) => num(t.labs?.[k]?.v) != null);
+  return `<article class="item"><div class="row between"><h3>${esc(t.type)} <span class="soft small">${show(t.date)} ${dayLabel(c, t.date)}</span></h3>${edit ? `<button class="alt" data-act="test" data-id="${esc(t.id)}">Edit</button>` : ''}</div>
+${t.result || t.sample || t.lab ? `<p>${[t.result && `<b>${esc(t.result)}</b>`, t.sample && 'Sampel: ' + esc(t.sample), t.lab && 'Makmal / klinik: ' + esc(t.lab)].filter(Boolean).join(' · ')}</p>` : ''}
+${edit && labs.length ? `<div class="row small">${labs.map(([k,n]) => { const x = t.labs[k]; return `<span><b>${n}</b> ${esc(x.v)} ${esc(x.u)}${flag(x) ? ` <span class="bad">${flag(x)}</span>` : ''}</span>`; }).join('')}</div>` : ''}
+${t.notes ? `<p class="note">${esc(t.notes)}</p>` : ''}${thumbs(t.files)}</article>`;
+}
+const TABS = [['utama','Utama'],['log','Log'],['ujian','Ujian'],['laporan','Laporan'],['profil','Profil']];
+function render() {
+  $('#catsel').hidden = !S.cats.length; $('nav').hidden = !S.cats.length;
+  $('#catsel').innerHTML = S.cats.map(c => `<option value="${esc(c.id)}" ${c.id === S.cat ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+  $('#tabs').innerHTML = TABS.map(([k,n]) => `<button data-act="tab" data-id="${k}" ${k === S.tab ? 'aria-current="page"' : ''}>${n}</button>`).join('');
+  $('#main').innerHTML = cat() ? V[S.tab]() : `<div class="band"><section class="wrap empty">${mapView({})}<h2>Rekod rawatan kucing anda, hari demi hari</h2><p style="max-width:52ch">Catat berat, dos GS, tapak suntikan dan keputusan ujian. Bila jumpa vet, buka Laporan atau hantar sebagai PDF.</p><div class="row" style="justify-content:center"><button data-act="cat">Daftar kucing</button><button class="alt" data-act="demo">Cuba data contoh</button><button class="alt" data-act="import">Pulihkan sandaran</button></div><input id="imp" type="file" accept=".json,application/json" hidden></section></div>`;
+  charts();
+}
+function charts() {
+  if (S.param.includes('|') && !labRows().some(x => x[0] === S.param)) { S.param = 'weight'; if ($('#param')) $('#param').value = 'weight'; }
+  if ($('#chart')) chart($('#chart'), series(S.param));
+  if ($('#repchart')) { const s = series('weight'); if (S.range !== 'all') s.pts = s.pts.filter(p => p.d >= addDays(today(), 1 - S.range)); chart($('#repchart'), s); }
+}
+
+/* ---------- Borang ---------- */
+const dlg = $('#dlg'); let dirty = false, onSave = null;
+function form(title, body, saver, onDel) {
+  dirty = false; onSave = saver;
+  dlg.innerHTML = `<form><h2 id="dlgtitle">${title}</h2>${body}<p class="bad" id="err" role="alert" hidden></p><div class="foot"><button type="submit">Simpan</button><button type="button" class="alt" data-act="close">Batal</button>${onDel ? '<button type="button" class="del" data-act="del" style="margin-left:auto">Padam</button>' : ''}</div></form>`;
+  dlg.onDel = onDel; dlg.showModal(); dlg.scrollTop = 0;
+}
+const closeDlg = () => { if (!dirty || confirm('Tutup tanpa simpan? Perubahan akan hilang.')) dlg.close(); };
+dlg.addEventListener('cancel', e => { if (e.target === dlg) { e.preventDefault(); closeDlg(); } });
+dlg.addEventListener('input', () => dirty = true);
+dlg.addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = $('[type=submit]', dlg); b.disabled = true; $('#err').hidden = true;
+  try { await onSave(new FormData(e.target)); dirty = false; dlg.close(); }
+  catch (x) { $('#err').textContent = 'Tidak dapat simpan: ' + (x?.name === 'QuotaExceededError' ? 'storan peranti penuh.' : x?.message || x); $('#err').hidden = false; $('#err').scrollIntoView({block:'center'}); }
+  b.disabled = false;
+});
+const inp = (id, label, v, a = '') => `<label>${label}<input id="${id}" name="${id}" value="${esc(v)}" ${a}></label>`;
+const NUM = 'type="number" step="any" min="0" inputmode="decimal"';
+const area = (id, label, v, ph = '') => `<label>${label}<textarea id="${id}" name="${id}" rows="3" placeholder="${ph}">${esc(v)}</textarea></label>`;
+const sel = (id, label, list, v, blank) => `<label>${label}<select id="${id}" name="${id}">${opt(list, v, blank)}</select></label>`;
+const chips = (name, legend, list, on, type = 'radio') => `<fieldset><legend>${legend}</legend><div class="chips">${list.map(([v,n]) => `<label><input type="${type}" name="${name}" value="${esc(v)}" ${on.includes(v) ? 'checked' : ''}>${esc(n)}</label>`).join('')}</div></fieldset>`;
+const plain = (fd, keys) => Object.fromEntries(keys.map(k => [k, String(fd.get(k) ?? '').trim()]));
+
+function catForm(id) {
+  const c = S.cats.find(x => x.id === id) || {plan:84, start:today()};
+  form(id ? 'Edit profil' : 'Daftar kucing', `<div class="f">${inp('name','Nama kucing',c.name,'required maxlength="60"')}${sel('type','Jenis FIP',FIPTYPES,c.type,'Pilih')}${sel('sex','Jantina',['Jantan','Betina','Jantan (dikasi)','Betina (dikasi)'],c.sex,'Pilih')}${inp('birth','Tarikh lahir (anggaran)',c.birth,'type="date"')}${inp('breed','Baka',c.breed)}${inp('diag','Tarikh diagnosis',c.diag,'type="date"')}${inp('start','Tarikh mula rawatan',c.start,'type="date"')}${inp('plan','Tempoh rawatan (hari)',c.plan,'type="number" min="1" max="400" step="1" required')}</div>
+<p class="small soft">84 hari ialah tempoh yang biasa digunakan. Ikut tempoh yang ditetapkan vet anda; boleh diubah bila-bila masa.</p>
+<div class="f">${inp('vet','Doktor vet',c.vet)}${inp('clinic','Klinik',c.clinic)}${inp('phone','Telefon klinik',c.phone,'type="tel"')}</div>${area('medical','Penyakit lain, alahan, ubat lain',c.medical)}`,
+  async fd => { const o = {...c, id:c.id || crypto.randomUUID(), ...plain(fd, ['name','type','sex','birth','breed','diag','start','vet','clinic','phone','medical']), plan:+fd.get('plan')}; if (!o.name) throw Error('isi nama kucing.'); S.cat = o.id; pref('fip-cat', o.id); await save('cats', o); },
+  id && (async () => {
+    if (!confirm(`Padam ${c.name} dan SEMUA log serta ujiannya? Tindakan ini tidak boleh dibatalkan.`)) return false;
+    await tx(t => { t.objectStore('cats').delete(id); for (const s of ['logs','tests']) S[s].filter(x => x.cat === id).forEach(x => t.objectStore(s).delete(x.id)); });
+  }));
+}
+
+function logForm(id, date) {
+  const logs = mine('logs'), prev = logs.filter(isDose).at(-1) || {}, n = new Date, d0 = date || today();
+  const l = logs.find(x => x.id === id) || {date:d0, time: d0 === today() ? `${pad(n.getHours())}:${pad(n.getMinutes())}` : '', form:prev.form || 'suntikan', drug:prev.drug || 'GS-441524', brand:prev.brand, strength:prev.strength, unit:prev.unit || 'ml', amount:prev.amount};
+  const lastW = logs.filter(x => num(x.weight)).at(-1)?.weight;
+  form(id ? 'Edit rekod' : 'Rekod harian', `<div class="f">${inp('date','Tarikh',l.date,`type="date" required max="${today()}"`)}${inp('time','Masa dos',l.time,'type="time"')}${inp('weight','Berat (kg)',l.weight,`${NUM} max="20" placeholder="${lastW ? 'Terakhir ' + esc(lastW) : ''}"`)}${inp('temp','Suhu (°C)',l.temp,`type="number" step="any" min="30" max="45" inputmode="decimal"`)}</div>
+<p id="dayinfo" class="warn"></p>
+${chips('form','Cara beri ubat',Object.entries(FORMS),[l.form])}
+<div id="dosebox" style="display:grid;gap:16px"><div class="f">${inp('drug','Jenis ubat',l.drug,'list="drugs"')}<datalist id="drugs"><option>GS-441524<option>Remdesivir<option>Molnupiravir</datalist>${inp('brand','Jenama / batch',l.brand)}<label id="unitbox">Bentuk<select id="unit" name="unit"><option value="ml" ${l.unit === 'ml' ? 'selected' : ''}>Cecair (ml)</option><option value="biji" ${l.unit === 'biji' ? 'selected' : ''}>Pil / kapsul (biji)</option></select></label>${inp('strength','<span id="sl"></span>',l.strength,NUM)}${inp('amount','<span id="al"></span>',l.amount,NUM)}</div>
+<p id="calc" class="warn" aria-live="polite"></p></div>
+<fieldset id="sitebox"><legend>Tapak suntikan</legend><div class="map">${CAT}<span id="spots"></span></div><p style="text-align:center"><b id="sitename"></b></p><p class="small soft" style="text-align:center">Pandangan dari atas. Nombor: hari sejak tapak itu kali terakhir disuntik.</p><div class="chips" style="justify-content:center"><label><input type="radio" name="site" value="lain" ${l.site === 'lain' ? 'checked' : ''}>Lain-lain (tulis dalam nota)</label></div></fieldset>
+${chips('appetite','Selera makan',APPETITE.map(x => [x,x]),[l.appetite])}${chips('energy','Tenaga',ENERGY.map(x => [x,x]),[l.energy])}
+${chips('symptoms','Simptom atau kesan',SYMPTOMS.map(x => [x,x]),l.symptoms || [],'checkbox')}<p id="urgent" class="bad" role="alert" hidden>Hubungi vet segera untuk sesak nafas atau sawan.</p>
+${area('notes','Nota tambahan',l.notes,'Contoh: makan 2 sachet, muntah 10 minit selepas ubat')}`,
+  async fd => {
+    const o = {id:l.id || crypto.randomUUID(), cat:S.cat, ...plain(fd, ['date','time','weight','temp','form','appetite','energy','notes']), symptoms:fd.getAll('symptoms')};
+    if (o.form !== 'tiada') Object.assign(o, plain(fd, ['drug','brand','strength','amount']), {unit: o.form === 'suntikan' ? 'ml' : fd.get('unit')});
+    if (o.form === 'suntikan') o.site = fd.get('site') || '';
+    await save('logs', o);
+  }, id && (async () => { if (!confirm('Padam rekod ini?')) return false; await tx(t => t.objectStore('logs').delete(id)); }));
+  let spotDate;
+  const f = $('form', dlg), sync = () => {
+    const v = Object.fromEntries(new FormData(f)), unit = v.form === 'suntikan' ? 'ml' : v.unit;
+    $('#dosebox').style.display = v.form === 'tiada' ? 'none' : 'grid'; $('#sitebox').hidden = v.form !== 'suntikan'; $('#unitbox').hidden = v.form !== 'oral';
+    $('#sl').textContent = `Kekuatan (mg/${unit})`; $('#al').textContent = unit === 'ml' ? 'Jumlah diberi (ml)' : 'Bilangan (biji)';
+    const d = dose({...v, id:l.id}, logs), same = logs.filter(x => x.date === v.date && x.id !== l.id && isDose(x));
+    $('#calc').textContent = d ? `Dos: ${d.mg} mg${d.perKg ? `, bersamaan ${d.perKg} mg/kg${num(v.weight) ? '' : ' (guna berat terakhir)'}` : '. Isi berat untuk kira mg/kg'}. Kiraan sahaja; ikut dos yang ditetapkan vet.` : 'Isi kekuatan dan jumlah untuk kira mg/kg.';
+    $('#dayinfo').textContent = [v.date && (dayLabel(cat(), v.date) || 'Tarikh mula rawatan belum diisi'), same.length && `Perhatian: sudah ada ${same.length} dos direkod pada tarikh ini (${same.map(x => x.time || 'tiada masa').join(', ')})`].filter(Boolean).join('. ');
+    if (v.date && v.date !== spotDate) {
+      const on = spotDate ? v.site : l.site, ages = siteAges(v.date, l.id); spotDate = v.date;
+      $('#spots').innerHTML = Object.entries(SITES).map(([k,[name,x,y]]) => `<label style="left:${x}%;top:${y}%" title="${name}"><input type="radio" name="site" value="${k}" aria-label="${name}${k in ages ? `, ${ages[k]} hari lalu` : ''}" ${k === on ? 'checked' : ''}>${ages[k] ?? ''}</label>`).join('');
+    }
+    const s = f.querySelector('[name=site]:checked')?.value; $('#sitename').textContent = s ? siteName(s) : 'Tekan bulatan untuk pilih tapak';
+    $('#urgent').hidden = !URGENT.some(u => new FormData(f).getAll('symptoms').includes(u));
+  };
+  // Dos pil tidak boleh terbawa ke suntikan (atau sebaliknya): isi semula daripada rekod terakhir bagi cara yang sama
+  f.addEventListener('change', e => {
+    if (id || !['form','unit'].includes(e.target.name)) return;
+    const v = Object.fromEntries(new FormData(f)), last = logs.filter(x => x.form === v.form && (v.form !== 'oral' || e.target.name === 'form' || x.unit === v.unit)).at(-1) || {};
+    if (v.form === 'oral' && last.unit) $('#unit').value = last.unit;
+    for (const k of ['brand','strength','amount']) $('#' + k).value = last[k] ?? '';
+    sync();
+  });
+  f.oninput = sync; sync();
+}
+
+function testForm(id) {
+  const t = mine('tests').find(x => x.id === id) || {date:today(), type:TESTS[0]}, memo = {};
+  let files = [...(t.files || [])];
+  // Unit dan julat rujukan dibawa dari ujian sebelumnya supaya tidak perlu taip semula
+  for (const x of mine('tests')) for (const k in x.labs || {}) memo[k] = x.labs[k];
+  const labs = id ? {...t.labs} : {};
+  form(id ? 'Edit ujian' : 'Tambah ujian', `<div class="f">${sel('type','Jenis ujian',TESTS,t.type)}${inp('date','Tarikh ujian',t.date,`type="date" required max="${today()}"`)}${sel('result','Keputusan',RESULTS,t.result,'Tidak berkenaan')}${inp('sample','Sampel',t.sample,'placeholder="Darah, cecair perut..."')}${inp('lab','Makmal / klinik',t.lab)}</div>
+<fieldset id="labbox"><legend>Nilai darah</legend><p class="small soft">Isi yang ada sahaja. Salin unit dan julat rujukan (min, maks) daripada laporan makmal untuk tanda rendah atau tinggi.</p><div class="lab small soft" aria-hidden="true"><span class="h"></span><span>Nilai</span><span>Unit</span><span>Min</span><span>Maks</span></div>
+${LABS.map(([k,n,...u]) => { const x = labs[k] || {}, m = labs[k] || memo[k] || {}; return `<div class="lab" style="margin-top:6px"><span class="n">${n}</span><input id="v${k}" name="v${k}" ${NUM} aria-label="${n} nilai" value="${esc(x.v)}"><select id="u${k}" name="u${k}" aria-label="${n} unit">${opt(u, m.u)}</select><input id="a${k}" name="a${k}" ${NUM} aria-label="${n} minimum" value="${esc(m.min)}"><input id="b${k}" name="b${k}" ${NUM} aria-label="${n} maksimum" value="${esc(m.max)}"></div>`; }).join('')}
+<p class="small soft" style="margin-top:8px">Nisbah A:G dikira sendiri jika albumin dan globulin diisi.</p></fieldset>
+${area('notes','Keputusan lain atau nota',t.notes,'Contoh: titer 1:1600, cecair kuning likat')}
+<label>Foto atau PDF laporan<input id="files" type="file" multiple accept="image/*,application/pdf"></label><div id="flist"></div>`,
+  async fd => {
+    const o = {id:t.id || crypto.randomUUID(), cat:S.cat, ...plain(fd, ['type','date','result','sample','lab','notes']), files, labs:{}};
+    if (o.type === TESTS[0]) {
+      for (const [k] of LABS) if (num(fd.get('v'+k)) != null) o.labs[k] = {v:fd.get('v'+k), u:fd.get('u'+k), min:fd.get('a'+k), max:fd.get('b'+k)};
+      const {ALB:a, GLOB:g} = o.labs; if (a && g && a.u === g.u && +g.v && !o.labs.AG) o.labs.AG = {v:String(r(a.v / g.v)), u:'nisbah', min:fd.get('aAG'), max:fd.get('bAG')};
+    }
+    await save('tests', o);
+  }, id && (async () => { if (!confirm('Padam ujian ini dan lampirannya?')) return false; await tx(x => x.objectStore('tests').delete(id)); }));
+  const list = () => { $('#flist').innerHTML = files.map((f, i) => `<div class="row between item"><span style="flex:1;overflow-wrap:anywhere">${esc(f.name)}</span><button type="button" class="alt" data-rm="${i}">Buang</button></div>`).join(''); };
+  $('#flist').onclick = e => { const i = e.target.dataset.rm; if (i != null) { files.splice(i, 1); dirty = true; list(); } };
+  $('#files').onchange = async e => {
+    const b = $('[type=submit]', dlg), input = e.target; b.disabled = true; $('#err').hidden = true;
+    for (const f of input.files) try { files.push(await prepFile(f)); } catch (x) { $('#err').textContent = x.message; $('#err').hidden = false; }
+    input.value = ''; b.disabled = false; list();
+  };
+  const sync = () => $('#labbox').hidden = $('#type').value !== TESTS[0];
+  $('#type').onchange = sync; sync(); list();
+}
+
+/* ---------- Sandaran ---------- */
+const toData = b => new Promise((ok, no) => { const f = new FileReader; f.onload = () => ok(f.result); f.onerror = () => no(f.error); f.readAsDataURL(b); });
+async function exportAll() {
+  const tests = []; for (const t of S.tests) tests.push({...t, files: await Promise.all((t.files || []).map(async f => ({name:f.name, data:await toData(f.blob)})))});
+  const file = new File([JSON.stringify({app:'diari-fip', version:1, cats:S.cats, logs:S.logs, tests})], `diari-fip-${today()}.json`, {type:'application/json'});
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[file]})) { // muat turun tidak konsisten dalam app iPhone yang dipasang
+    try { await navigator.share({files:[file]}); } catch (x) { if (x.name === 'AbortError') return; throw x; }
+  } else {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+  }
+  pref('fip-backup', today()); render();
+}
+async function importAll(file) {
+  let d; try { d = JSON.parse(await file.text()); } catch { throw Error('Fail ini bukan sandaran yang sah.'); }
+  const isDate = s => /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(utc(s)), str = x => typeof x === 'string' && x;
+  if (d?.app !== 'diari-fip' || !STORES.every(s => Array.isArray(d[s]) && d[s].every(x => str(x?.id)))
+    || !d.cats.every(c => str(c.name) && (!c.start || isDate(c.start)) && c.plan >= 1 && c.plan <= 400)
+    || ![...d.logs, ...d.tests].every(x => str(x.cat) && isDate(x.date))) throw Error('Fail ini bukan sandaran Diari FIP yang sah.');
+  if (!confirm(`Pulihkan ${d.cats.length} kucing, ${d.logs.length} log dan ${d.tests.length} ujian? Rekod yang sama pada peranti ini akan diganti dengan versi sandaran.`)) return;
+  for (const t of d.tests) t.files = (t.files || []).map(f => {
+    const m = /^data:([^;,]+);base64,(.*)$/.exec(f.data); if (!m || !FILETYPES.includes(m[1])) throw Error('Lampiran dalam sandaran tidak sah.');
+    return {name:String(f.name), blob:new Blob([Uint8Array.from(atob(m[2]), c => c.charCodeAt(0))], {type:m[1]})};
+  });
+  await tx(t => STORES.forEach(s => d[s].forEach(x => t.objectStore(s).put(x)))); await load(); render();
+}
+
+/* ---------- Data contoh ---------- */
+async function demo() {
+  const id = crypto.randomUUID(), start = addDays(today(), -29), keys = Object.keys(SITES);
+  const c = {id, name:'Oyen (contoh)', type:FIPTYPES[0], sex:'Jantan', breed:'Kucing kampung', diag:addDays(start, -2), start, plan:84};
+  const logs = Array.from({length:29}, (_, i) => i).filter(i => i !== 11).map(i => ({id:crypto.randomUUID(), cat:id, date:addDays(start, i), time:'20:00', form:i < 18 ? 'suntikan' : 'oral', drug:'GS-441524', unit:i < 18 ? 'ml' : 'biji', strength:i < 18 ? '15' : '10', amount:i < 18 ? '1' : '2', site:i < 18 ? keys[i % 9] : '', weight:i % 3 ? '' : String(r(2.4 + i * .024)), temp:i < 5 ? String(r(39.9 - i * .25, 1)) : '', appetite:APPETITE[i < 3 ? 1 : 2], energy:ENERGY[i < 4 ? 0 : i < 10 ? 1 : 3], symptoms:i < 4 ? ['Perut kembung / berair'] : [], notes:i === 0 ? 'Hari pertama rawatan.' : i === 18 ? 'Tukar ke oral.' : ''}));
+  const lab = (o) => Object.fromEntries(Object.entries(o).map(([k,[v,min,max]]) => [k, {v:String(v), u:LABS.find(l => l[0] === k)[2], min:String(min), max:String(max)}]));
+  const tests = [
+    {date:addDays(start, -2), type:'Rivalta', result:'Positif', sample:'Cecair perut'},
+    {date:addDays(start, -1), type:TESTS[0], labs:lab({HCT:[22,30,45],ALB:[21,25,45],GLOB:[62,25,50],AG:[.34,.6,1.5],TBIL:[18,0,10]})},
+    {date:addDays(start, 27), type:TESTS[0], labs:lab({HCT:[33,30,45],ALB:[29,25,45],GLOB:[44,25,50],AG:[.66,.6,1.5],TBIL:[5,0,10]}), notes:'Semakan minggu ke-4.'}].map(t => ({id:crypto.randomUUID(), cat:id, files:[], ...t}));
+  await tx(t => { t.objectStore('cats').put(c); logs.forEach(x => t.objectStore('logs').put(x)); tests.forEach(x => t.objectStore('tests').put(x)); });
+  S.cat = id; await load(); render();
+}
+
+/* ---------- Tindakan ---------- */
+const go = p => Promise.resolve(p).catch(x => alert(x?.message || 'Ralat tidak dijangka.'));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const id = b.dataset.id;
+  ({tab() { S.tab = id; render(); scrollTo(0, 0); }, cat: () => catForm(id), log: () => logForm(id), test: () => testForm(id),
+    day() { if (mine('logs').some(l => l.date === id)) { S.tab = 'log'; S.q = show(id); render(); scrollTo(0, 0); } else logForm(null, id); },
+    close: closeDlg, del: () => go((async () => { if (await dlg.onDel() !== false) { dirty = false; dlg.close(); await load(); render(); } })()),
+    print: () => print(), export: () => go(exportAll()), import: () => $('#imp').click(), demo: () => go(demo())})[b.dataset.act]();
+});
+document.addEventListener('change', e => {
+  const {id, value} = e.target;
+  if (id === 'catsel') { S.cat = value; S.q = ''; pref('fip-cat', value); render(); }
+  if (id === 'param') { S.param = value; charts(); }
+  if (id === 'range') { S.range = value; render(); }
+  if (id === 'imp' && e.target.files[0]) { go(importAll(e.target.files[0])); e.target.value = ''; }
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; const p = e.target.selectionStart; render(); $('#q').focus(); try { $('#q').setSelectionRange(p, p); } catch {} } });
+let rw = innerWidth; addEventListener('resize', () => { if (rw !== innerWidth) { rw = innerWidth; charts(); } });
+let shown = today(); document.addEventListener('visibilitychange', () => { if (!document.hidden && shown !== today() && !dlg.open) { shown = today(); render(); } });
+
+/* Semakan kendiri: buka index.html#test dan lihat console */
+if (location.hash === '#test') {
+  const A = (ok, m) => { if (!ok) throw Error('Ujian gagal: ' + m); };
+  A(dayNo('2026-12-23','2026-12-23') === 1, 'hari mula = 1'); A(dayNo('2026-12-31','2027-01-01') === 2, 'tukar tahun');
+  A(addDays('2028-02-28', 1) === '2028-02-29', 'tahun lompat'); A(dayLabel({start:'2026-01-01',plan:84},'2026-03-26') === 'Pemerhatian hari 1', 'fasa pemerhatian');
+  const a = {id:'a',date:'2026-01-01',time:'08:00',weight:'3',form:'oral',strength:'15',amount:'2'}, b = {...a,id:'b',date:'2026-01-02',weight:''};
+  A(dose(a,[a,b]).perKg === 10 && dose(b,[a,b]).perKg === 10, 'mg/kg guna berat terakhir'); A(dose({...b,weight:''},[b]).perKg === null, 'tiada berat');
+  A(flag({v:'2',min:'3',max:'5'}) === '↓ Rendah' && flag({v:'6',min:'3',max:'5'}) === '↑ Tinggi' && flag({v:'4',min:'',max:''}) === '', 'julat');
+  console.log('Semua ujian lulus');
+}
+
+if (location.protocol.startsWith('http')) navigator.serviceWorker?.register('sw.js').catch(() => {});
+openDB().then(async d => { idb = d; S.cat = pref('fip-cat'); await load(); render(); navigator.storage?.persist?.(); })
+  .catch(x => { $('nav').hidden = $('#catsel').hidden = true; $('#main').innerHTML = `<section class="wrap"><h2>Storan tidak dapat dibuka</h2><p>Browser ini menyekat simpanan data. Cuba keluar daripada mod private/incognito.</p><p class="soft small">${esc(x?.message)}</p></section>`; });
+}
+</script>
+</body>
+</html>

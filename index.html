@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FIP Fighter</title>
-<meta name="claude:search" content="Landing page FIP Fighter dalam Bahasa Melayu tentang FIP pada kucing: tanda, bentuk penyakit, garis masa rawatan, ubat oral dan soalan lazim. Pelawat mengisi borang ringkas untuk menjana mesej tempahan. Rupa kuning terang dengan foto kucing Bengal.">
+<meta name="claude:search" content="Landing page FIP Fighter dalam Bahasa Melayu tentang FIP pada kucing: tanda, bentuk penyakit, garis masa rawatan, diari rawatan harian, ubat oral dan soalan lazim. Pelawat mengisi borang ringkas untuk menjana mesej tempahan. Rupa kuning terang dengan foto kucing Bengal.">
 <meta name="description" content="Kenali tanda FIP pada kucing, fahami rawatannya dan tempah ubat oral dengan panduan doktor veterinar.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap">
 <style>
@@ -54,6 +54,7 @@ header .btn{min-height:44px;padding:8px 20px;font-size:16px}
 .forms{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px);margin-top:36px}
 .forms p{margin-top:8px}
 .game{display:block;width:100%;height:min(80vh,620px);margin-top:28px;border:0;border-radius:20px;background:#0a4a50}
+.split .shot{width:min(100%,340px);height:auto;margin:auto;border:8px solid var(--ink);border-radius:36px}
 .urgent{margin-top:36px;padding:18px 22px;border-radius:14px;background:var(--ink);color:#fff}
 
 .care ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px}
@@ -125,6 +126,8 @@ footer p{margin-top:10px;max-width:60ch}
  .hero .in,.split,.faq .in,footer .in{grid-template-columns:1fr}
  .hero .t{padding:32px 0 0}.hero img{height:380px;object-position:50% 20%}.hero .more{margin-left:16px}
  .facts dl{grid-template-columns:1fr;gap:18px}}
+@media(max-width:1140px){nav{gap:16px}}
+@media(max-width:1070px){nav{display:none}}
 @media(max-width:1000px){.pays{grid-template-columns:1fr}}
 @media(max-width:420px){.forms{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -133,7 +136,7 @@ footer p{margin-top:10px;max-width:60ch}
 <body>
 <header><div class="in">
  <a class="logo" href="#atas">FIP Fighter</a>
- <nav aria-label="Menu utama"><a href="#tanda">Tanda FIP</a><a href="#permainan">Permainan</a><a href="#diagnosis">Diagnosis</a><a href="#rawatan">Rawatan</a><a href="#soalan">Soalan lazim</a></nav>
+ <nav aria-label="Menu utama"><a href="#tanda">Tanda FIP</a><a href="#diari">Diari</a><a href="#permainan">Permainan</a><a href="#diagnosis">Diagnosis</a><a href="#rawatan">Rawatan</a><a href="#soalan">Soalan lazim</a></nav>
  <a class="btn" href="#ubat">Tempah ubat</a>
 </div></header>
 
@@ -192,6 +195,21 @@ footer p{margin-top:10px;max-width:60ch}
    <p style="margin-top:16px"><strong>Buat temu janji vet segera</strong> jika kucing demam, kurang makan lebih sehari atau terus susut berat. Bawa catatan berat dan gambar perubahan yang anda nampak.</p></div>
  </div>
  <p class="urgent"><strong>Susah bernafas, sawan atau langsung tidak mahu makan?</strong> Terus ke klinik veterinar sekarang. Jangan tunggu penghantaran ubat.</p>
+</div></section>
+
+<section class="band" id="diari"><div class="in split">
+ <div>
+  <h2>Diari rawatan FIP untuk kucing anda</h2>
+  <p>Catat setiap hari rawatan dalam satu tempat, kemudian tunjukkan laporan lengkap kepada doktor veterinar.</p>
+  <ul class="tests">
+   <li><strong>Log harian:</strong> hari rawatan, berat, suhu, ubat, dos, tapak suntikan, simptom dan nota.</li>
+   <li><strong>Keputusan ujian:</strong> nilai darah, PCR, Rivalta dan imbasan, bersama foto atau PDF.</li>
+   <li><strong>Laporan untuk vet:</strong> carta berat, trend darah dan log yang boleh dicetak.</li>
+  </ul>
+  <p style="margin-top:22px"><a class="btn" href="diari/">Buka diari rawatan</a></p>
+  <p class="note">Percuma dan boleh dipasang pada telefon. Rekod disimpan pada peranti anda sahaja dan tidak dihantar kepada FIP Fighter, jadi simpan sandaran selalu.</p>
+ </div>
+ <img class="shot" src="diari.jpg" alt="Paparan Diari rawatan FIP dengan data contoh: hari ke-30, petak 84 hari rawatan dan peta tapak suntikan" width="780" height="1360" loading="lazy">
 </div></section>
 
 <section class="band" id="permainan" style="background:var(--y)"><div class="in">
