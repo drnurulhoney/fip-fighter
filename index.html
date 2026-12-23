@@ -53,6 +53,7 @@ header .btn{min-height:44px;padding:8px 20px;font-size:16px}
 
 .forms{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px);margin-top:36px}
 .forms p{margin-top:8px}
+.game{display:block;width:100%;height:min(80vh,620px);margin-top:28px;border:0;border-radius:20px;background:#0a4a50}
 .urgent{margin-top:36px;padding:18px 22px;border-radius:14px;background:var(--ink);color:#fff}
 
 .care ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px}
@@ -132,7 +133,7 @@ footer p{margin-top:10px;max-width:60ch}
 <body>
 <header><div class="in">
  <a class="logo" href="#atas">FIP Fighter</a>
- <nav aria-label="Menu utama"><a href="#tanda">Tanda FIP</a><a href="#diagnosis">Diagnosis</a><a href="#rawatan">Rawatan</a><a href="#soalan">Soalan lazim</a></nav>
+ <nav aria-label="Menu utama"><a href="#tanda">Tanda FIP</a><a href="#permainan">Permainan</a><a href="#diagnosis">Diagnosis</a><a href="#rawatan">Rawatan</a><a href="#soalan">Soalan lazim</a></nav>
  <a class="btn" href="#ubat">Tempah ubat</a>
 </div></header>
 
@@ -191,6 +192,13 @@ footer p{margin-top:10px;max-width:60ch}
    <p style="margin-top:16px"><strong>Buat temu janji vet segera</strong> jika kucing demam, kurang makan lebih sehari atau terus susut berat. Bawa catatan berat dan gambar perubahan yang anda nampak.</p></div>
  </div>
  <p class="urgent"><strong>Susah bernafas, sawan atau langsung tidak mahu makan?</strong> Terus ke klinik veterinar sekarang. Jangan tunggu penghantaran ubat.</p>
+</div></section>
+
+<section class="band" id="permainan" style="background:var(--y)"><div class="in">
+ <h2>Main sekejap dengan Doctor Oyen</h2>
+ <p class="lead">Bantu doktor kucing sampai ke klinik dan rawat pesakitnya di sepanjang jalan. Permainan ini untuk hiburan sahaja dan dalam bahasa Inggeris.</p>
+ <iframe class="game" src="game/" title="Permainan Doctor Oyen" loading="lazy"></iframe>
+ <p style="margin-top:16px"><a class="btn" href="game/">Buka skrin penuh</a></p>
 </div></section>
 
 <section class="band" id="diagnosis"><div class="in split" style="align-items:start">
